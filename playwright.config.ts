@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const PORT = 3000;
+const BASE_URL = process.env.E2E_BASE_URL || `http://localhost:${PORT}`;
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 30 * 1000,
@@ -8,18 +11,30 @@ export default defineConfig({
   },
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: 0,
+  retries: process.env.CI ? 1 : 0,
   workers: 1,
   reporter: [
     ['list'],
     ['json', { outputFile: 'e2e-results.json' }],
+    ['html', { outputFolder: 'playwright-report', open: 'never' }],
+    ['junit', { outputFile: 'test-results/junit.xml' }],
   ],
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: BASE_URL,
     trace: 'on-first-retry',
     screenshot: 'on',
     video: 'off',
   },
+  // Levanta Vite automáticamente (en CI y en local si no está corriendo).
+  // Las pruebas interceptan /api/v1/*, así que no necesitan backend ni gateway.
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: `npx vite --port ${PORT} --strictPort`,
+        url: BASE_URL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120 * 1000,
+      },
   projects: [
     {
       name: 'chromium',

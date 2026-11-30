@@ -83,6 +83,9 @@ test.describe('05 - Auditoría UI: Responsividad y Accesibilidad (A11y)', () => 
 
   test('Navegación por teclado (Focus Management / Tab)', async ({ page }) => {
     await page.goto('/');
+    // Esperar al formulario: al cargar, la app intenta renovar la sesión y
+    // mientras tanto no hay elementos enfocables.
+    await expect(page.getByRole('button', { name: /Iniciar Sesión|Ingresar/i })).toBeVisible();
 
     // Presionar Tab sucesivamente
     await page.keyboard.press('Tab');

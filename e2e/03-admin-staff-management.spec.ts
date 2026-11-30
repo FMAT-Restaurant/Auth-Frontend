@@ -175,8 +175,8 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
     await newRoleBtn.click();
 
     // Verificar que el catálogo de permisos por microservicio se muestra en el modal
-    await expect(page.getByText('Módulo de Sala')).toBeVisible();
-    await expect(page.getByText('Módulo de Órdenes')).toBeVisible();
+    await expect(page.getByText('Módulo de Sala').first()).toBeVisible();
+    await expect(page.getByText('Módulo de Órdenes').first()).toBeVisible();
 
     // Cancelar modal
     await page.getByRole('button', { name: /Cancelar/i }).click();

@@ -50,7 +50,8 @@ test.describe('02 - Auditoría UI: Layout y Navegación Autenticada', () => {
     await expect(page.getByRole('button', { name: /Inventario/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Sala/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Menú/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Órdenes y Cocina/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Órdenes \(POS\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Cocina \(KDS\)/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Caja/i })).toBeVisible();
 
     // Verificar ausencia de excepciones críticas
@@ -83,14 +84,18 @@ test.describe('02 - Auditoría UI: Layout y Navegación Autenticada', () => {
     await expect(page.getByText(/Menú/i).first()).toBeVisible();
 
     // 6. Módulo Órdenes (Placeholder federado)
-    await page.getByRole('button', { name: /Órdenes y Cocina/i }).click();
+    await page.getByRole('button', { name: /Órdenes \(POS\)/i }).click();
     await expect(page.getByText(/Órdenes/i).first()).toBeVisible();
 
-    // 7. Módulo Caja (Placeholder federado)
+    // 7. Módulo Cocina (Placeholder federado)
+    await page.getByRole('button', { name: /Cocina \(KDS\)/i }).click();
+    await expect(page.getByText(/Cocina/i).first()).toBeVisible();
+
+    // 8. Módulo Caja (Placeholder federado)
     await page.getByRole('button', { name: /Caja/i }).click();
     await expect(page.getByText(/Caja/i).first()).toBeVisible();
 
-    // 8. Módulo Perfil
+    // 9. Módulo Perfil
     const profileBtn = page.locator('button[title="Ver perfil y configuración"]');
     await profileBtn.click();
     await expect(page.getByText(/Perfil y Configuración/i)).toBeVisible();
