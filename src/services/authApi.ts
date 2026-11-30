@@ -164,6 +164,31 @@ function rolesToPermissions(roles: string[]): string[] {
 let refreshPromise: Promise<string> | null = null;
 let restoreInFlight: Promise<AuthSession | null> | null = null;
 
+/** Nombre del Web Lock que serializa la renovación entre pestañas. */
+export const REFRESH_LOCK_NAME = 'fmat-auth-refresh';
+
+/**
+ * Ejecuta `fn` (una llamada a /auth/refresh) de a una pestaña a la vez.
+ *
+ * Todas las pestañas comparten la cookie del refresh token y el backend la rota
+ * en cada uso; además, las pestañas que obtuvieron la sesión de otra (sessionSync)
+ * comparten el access token, así que expira en todas a la vez. Si dos renovaran
+ * en paralelo con la misma cookie, una recibiría 401 y su sesión se daría por
+ * expirada. Con el lock, la segunda espera y renueva con la cookie ya rotada.
+ * Sin soporte de Web Locks se ejecuta directamente (el backend tolera la carrera
+ * con un 401, sin cerrar las demás sesiones).
+ */
+function withRefreshLock<T>(fn: () => Promise<T>): Promise<T> {
+  const locks = typeof navigator === 'undefined' ? undefined : navigator.locks;
+  return locks?.request ? locks.request(REFRESH_LOCK_NAME, fn) : fn();
+}
+
+/**
+ * La renovación se rechazó por límite de peticiones (429), no porque la sesión
+ * haya terminado: el refresh token sigue siendo válido.
+ */
+class RefreshRateLimitedError extends Error {}
+
 async function authenticatedFetch(
   endpoint: string,
   options: RequestInit = {},
@@ -194,13 +219,18 @@ async function authenticatedFetch(
       try {
         if (!refreshPromise) {
           refreshPromise = (async () => {
-            const refreshRes = await fetch(`${API_BASE}/auth/refresh`, {
-              method: 'POST',
-              credentials: 'include',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({}),
-            });
+            const refreshRes = await withRefreshLock(() =>
+              fetch(`${API_BASE}/auth/refresh`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({}),
+              }),
+            );
 
+            if (refreshRes.status === 429) {
+              throw new RefreshRateLimitedError('Demasiadas solicitudes al renovar la sesión');
+            }
             if (!refreshRes.ok) {
               throw new Error('Refresh token inválido o expirado');
             }
@@ -224,7 +254,13 @@ async function authenticatedFetch(
 
         const freshAccessToken = await refreshPromise;
         res = await buildRequest(freshAccessToken);
-      } catch {
+      } catch (err) {
+        if (err instanceof RefreshRateLimitedError) {
+          // La sesión sigue viva: no se borra; el siguiente intento la renovará.
+          throw new Error(
+            'Hay demasiadas solicitudes en este momento. Intenta de nuevo en unos segundos.',
+          );
+        }
         authStorage.expireSession();
         throw new Error('Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
       }
@@ -405,12 +441,14 @@ export const authApi = {
   },
 
   async refreshSession(refreshToken?: string): Promise<{ accessToken: string; refreshToken?: string }> {
-    const res = await fetch(`${API_BASE}/auth/refresh`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(refreshToken ? { refreshToken } : {}),
-    });
+    const res = await withRefreshLock(() =>
+      fetch(`${API_BASE}/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(refreshToken ? { refreshToken } : {}),
+      }),
+    );
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {

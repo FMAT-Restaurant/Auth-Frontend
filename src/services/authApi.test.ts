@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { authApi, formatErrorMessage, resolveApiBase } from './authApi';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { authApi, formatErrorMessage, resolveApiBase, REFRESH_LOCK_NAME } from './authApi';
 import { authStorage } from './authStorage';
 
 describe('authApi', () => {
@@ -360,5 +360,87 @@ describe('authApi', () => {
     );
     const user = await authApi.getMe('tok');
     expect(user.views).toEqual(['orders-pos-view', 'sala-view']);
+  });
+
+  describe('renovación coordinada entre pestañas', () => {
+    const user = {
+      id: '1',
+      userType: 'ADMIN' as const,
+      displayName: 'Admin',
+      roleLabel: 'Admin',
+      roles: ['ADMINISTRADOR'],
+      permissions: ['*'],
+    };
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('la renovación transparente se hace dentro del Web Lock compartido', async () => {
+      authStorage.saveSession({ accessToken: 'expired-token', user });
+      const request = vi.fn((_name: string, cb: () => Promise<unknown>) => cb());
+      vi.stubGlobal('navigator', { ...navigator, locks: { request } });
+
+      vi.spyOn(globalThis, 'fetch')
+        .mockResolvedValueOnce(new Response('', { status: 401 }))
+        .mockResolvedValueOnce(
+          new Response(JSON.stringify({ accessToken: 'fresh-token' }), { status: 200 }),
+        )
+        .mockResolvedValueOnce(new Response(JSON.stringify({ id: '1' }), { status: 200 }));
+
+      await authApi.getMe();
+      expect(request).toHaveBeenCalledWith(REFRESH_LOCK_NAME, expect.any(Function));
+      expect(authStorage.getSession()?.accessToken).toBe('fresh-token');
+    });
+
+    it('restoreSession también renueva dentro del Web Lock', async () => {
+      const request = vi.fn((_name: string, cb: () => Promise<unknown>) => cb());
+      vi.stubGlobal('navigator', { ...navigator, locks: { request } });
+      vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+        new Response(JSON.stringify({ accessToken: 'restored' }), { status: 200 }),
+      );
+
+      await authApi.refreshSession();
+      expect(request).toHaveBeenCalledWith(REFRESH_LOCK_NAME, expect.any(Function));
+    });
+
+    it('dos renovaciones de pestañas distintas no se ejecutan a la vez', async () => {
+      // Lock real mínimo: encola las funciones y las corre de una en una.
+      let tail: Promise<unknown> = Promise.resolve();
+      const request = vi.fn((_name: string, cb: () => Promise<unknown>) => {
+        const run = tail.then(cb);
+        tail = run.catch(() => undefined);
+        return run;
+      });
+      vi.stubGlobal('navigator', { ...navigator, locks: { request } });
+
+      let inFlight = 0;
+      let maxInFlight = 0;
+      vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+        inFlight += 1;
+        maxInFlight = Math.max(maxInFlight, inFlight);
+        await new Promise((r) => setTimeout(r, 5));
+        inFlight -= 1;
+        return new Response(JSON.stringify({ accessToken: 't' }), { status: 200 });
+      });
+
+      await Promise.all([authApi.refreshSession(), authApi.refreshSession()]);
+      expect(maxInFlight).toBe(1);
+    });
+
+    it('un 429 al renovar no expira la sesión', async () => {
+      authStorage.saveSession({ accessToken: 'expired-token', user });
+      const onExpired = vi.fn();
+      const unsubscribe = authStorage.onSessionExpired(onExpired);
+
+      vi.spyOn(globalThis, 'fetch')
+        .mockResolvedValueOnce(new Response('', { status: 401 }))
+        .mockResolvedValueOnce(new Response('', { status: 429 }));
+
+      await expect(authApi.getMe()).rejects.toThrow('demasiadas solicitudes');
+      expect(onExpired).not.toHaveBeenCalled();
+      expect(authStorage.getSession()?.accessToken).toBe('expired-token');
+      unsubscribe();
+    });
   });
 });
