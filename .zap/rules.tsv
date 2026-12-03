@@ -6,3 +6,19 @@
 #
 # Ejemplo (bloquear si falta CSP):
 # 10038	FAIL	(Content Security Policy (CSP) Header Not Set)
+#
+# Falsos positivos o inaplicables (revisados en la auditoría de seguridad):
+# COEP require-corp bloquearía los microfrontends de los demás equipos, que se
+# cargan desde otros puertos sin CORP; COOP y CORP sí se envían.
+90004	IGNORE	(Cross-Origin-Embedder-Policy Header Missing or Invalid)
+# Sec-Fetch-* son cabeceras que envía el navegador; la alerta describe las
+# peticiones del propio escáner, no algo que el servidor pueda corregir.
+90005	IGNORE	(Sec-Fetch-Dest Header is Missing)
+# Informativa: solo indica que es una SPA.
+10109	IGNORE	(Modern Web Application)
+# La cadena detectada es el identificador interno de React
+# "reactInternalMemoizedUnmaskedChildContext", no datos codificados.
+10094	IGNORE	(Base64 Disclosure)
+# /assets/ lleva hash en el nombre y se cachea a propósito (immutable);
+# index.html y las rutas del SPA se sirven con Cache-Control: no-cache.
+10049	IGNORE	(Storable and Cacheable Content)
