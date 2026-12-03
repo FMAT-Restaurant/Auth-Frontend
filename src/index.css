@@ -6,24 +6,30 @@
   /* Paleta Base FMAT Restaurant v2.0 (Light Mode) */
   --color-primary: #c2410c;
   --color-primary-hover: #9a3412;
+  /* Rellenos con texto blanco (botones, avatares): ≥ 4.5:1 en ambos temas (DEF-M-07) */
+  --color-primary-solid: #c2410c;
+  --color-primary-solid-hover: #9a3412;
   --color-primary-soft: #fff7ed;
   --color-accent: #f97316;
 
   --color-ink: #111827;
   --color-text: #374151;
-  --color-muted: #6b7280;
+  --color-muted: #4b5563; /* 6.9:1 sobre surface-elevated (DEF-M-08) */
   --color-border: #e5e7eb;
   --color-canvas: #f8fafc;
   --color-surface: #ffffff;
   --color-surface-elevated: #f1f5f9;
 
   /* Estados */
-  --color-success: #16a34a;
+  /* Textos de estado ≥ 4.5:1 sobre blanco y sobre su fondo suave (DEF-M-08) */
+  --color-success: #047857;
   --color-success-bg: #f0fdf4;
-  --color-warning: #d97706;
+  --color-warning: #b45309;
   --color-warning-bg: #fffbeb;
-  --color-error: #dc2626;
+  --color-error: #b91c1c;
   --color-error-bg: #fef2f2;
+  --color-error-solid: #b91c1c;
+  --color-error-solid-hover: #991b1b;
   --color-info: #2563eb;
   --color-info-bg: #eff6ff;
 
@@ -61,6 +67,9 @@
   /* Paleta Dark Mode: Warm Obsidian / Espresso & Burnt Copper (Inspirada en Guía de Referencia) */
   --color-primary: #e06a3b;
   --color-primary-hover: #f07c48;
+  /* #e06a3b queda para texto y acentos; con texto blanco solo da 3.3:1 (DEF-M-07) */
+  --color-primary-solid: #c2410c;
+  --color-primary-solid-hover: #9a3412;
   --color-primary-soft: rgba(224, 106, 59, 0.16);
   --color-accent: #fb923c;
 
@@ -79,6 +88,8 @@
   --color-warning-bg: rgba(245, 158, 11, 0.15);
   --color-error: #ef4444;
   --color-error-bg: rgba(239, 68, 68, 0.15);
+  --color-error-solid: #b91c1c;
+  --color-error-solid-hover: #991b1b;
   --color-info: #3b82f6;
   --color-info-bg: rgba(59, 130, 246, 0.15);
 

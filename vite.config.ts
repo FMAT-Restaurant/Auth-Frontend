@@ -125,6 +125,8 @@ export default defineConfig(({ mode }) => {
       globals: true,
       environment: 'jsdom',
       setupFiles: './src/setupTests.ts',
+      // theme.contrast.test.ts lee los tokens de index.css con ?raw.
+      css: { include: [/index\.css/] },
       exclude: ['e2e/**', 'node_modules/**'],
       coverage: {
         provider: 'v8',

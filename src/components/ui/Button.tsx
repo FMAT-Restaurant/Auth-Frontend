@@ -62,9 +62,9 @@ export const Button: React.FC<ButtonProps> = ({
   > = {
     primary: {
       normal: {
-        backgroundColor: 'var(--color-primary)',
+        backgroundColor: 'var(--color-primary-solid)',
         color: '#FFFFFF',
-        borderColor: 'var(--color-primary)',
+        borderColor: 'var(--color-primary-solid)',
       },
     },
     secondary: {
@@ -90,16 +90,16 @@ export const Button: React.FC<ButtonProps> = ({
     },
     destructive: {
       normal: {
-        backgroundColor: 'var(--color-error)',
+        backgroundColor: 'var(--color-error-solid)',
         color: '#FFFFFF',
-        borderColor: 'var(--color-error)',
+        borderColor: 'var(--color-error-solid)',
       },
     },
     danger: {
       normal: {
-        backgroundColor: 'var(--color-error)',
+        backgroundColor: 'var(--color-error-solid)',
         color: '#FFFFFF',
-        borderColor: 'var(--color-error)',
+        borderColor: 'var(--color-error-solid)',
       },
     },
   };
@@ -116,23 +116,24 @@ export const Button: React.FC<ButtonProps> = ({
       onMouseEnter={(e) => {
         if (!isDisabled) {
           if (variant === 'primary')
-            e.currentTarget.style.backgroundColor = 'var(--color-primary-hover)';
+            e.currentTarget.style.backgroundColor = 'var(--color-primary-solid-hover)';
           if (variant === 'secondary' || variant === 'outline')
             e.currentTarget.style.backgroundColor = 'var(--color-canvas)';
           if (variant === 'tertiary')
             e.currentTarget.style.backgroundColor = 'var(--color-primary-soft)';
           if (variant === 'destructive' || variant === 'danger')
-            e.currentTarget.style.backgroundColor = '#B91C1C';
+            e.currentTarget.style.backgroundColor = 'var(--color-error-solid-hover)';
         }
       }}
       onMouseLeave={(e) => {
         if (!isDisabled) {
-          if (variant === 'primary') e.currentTarget.style.backgroundColor = 'var(--color-primary)';
+          if (variant === 'primary')
+            e.currentTarget.style.backgroundColor = 'var(--color-primary-solid)';
           if (variant === 'secondary' || variant === 'outline')
             e.currentTarget.style.backgroundColor = 'var(--color-surface)';
           if (variant === 'tertiary') e.currentTarget.style.backgroundColor = 'transparent';
           if (variant === 'destructive' || variant === 'danger')
-            e.currentTarget.style.backgroundColor = 'var(--color-error)';
+            e.currentTarget.style.backgroundColor = 'var(--color-error-solid)';
         }
       }}
       {...props}

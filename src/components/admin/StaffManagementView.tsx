@@ -804,7 +804,7 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({ curren
                                   fontSize: '11px',
                                   fontWeight: 600,
                                   backgroundColor: 'rgba(234, 88, 12, 0.12)',
-                                  color: '#c2410c',
+                                  color: 'var(--color-primary)',
                                   border: '1px solid rgba(234, 88, 12, 0.3)',
                                   borderRadius: 'var(--radius-sm)',
                                   padding: '2px 6px',
@@ -853,11 +853,15 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({ curren
                               fontSize: '12px',
                               fontWeight: 600,
                               cursor: 'pointer',
-                              border: member.isActive ? '1px solid #10b981' : '1px solid #9ca3af',
+                              border: member.isActive
+                                ? '1px solid var(--color-success)'
+                                : '1px solid var(--color-muted)',
                               backgroundColor: member.isActive
                                 ? 'rgba(16, 185, 129, 0.15)'
                                 : 'rgba(107, 114, 128, 0.15)',
-                              color: member.isActive ? '#047857' : '#4b5563',
+                              color: member.isActive
+                                ? 'var(--color-success)'
+                                : 'var(--color-muted)',
                               transition: 'all 0.15s ease',
                             }}
                           >
@@ -866,7 +870,9 @@ export const StaffManagementView: React.FC<StaffManagementViewProps> = ({ curren
                                 width: '8px',
                                 height: '8px',
                                 borderRadius: '50%',
-                                backgroundColor: member.isActive ? '#10b981' : '#9ca3af',
+                                backgroundColor: member.isActive
+                                  ? 'var(--color-success)'
+                                  : 'var(--color-muted)',
                               }}
                             />
                             {member.isActive ? 'Activo' : 'Inactivo'}

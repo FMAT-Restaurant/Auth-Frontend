@@ -56,7 +56,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               width: '28px',
               height: '28px',
               borderRadius: '6px',
-              backgroundColor: 'var(--color-primary)',
+              backgroundColor: 'var(--color-primary-solid)',
               color: '#FFFFFF',
               display: 'flex',
               alignItems: 'center',

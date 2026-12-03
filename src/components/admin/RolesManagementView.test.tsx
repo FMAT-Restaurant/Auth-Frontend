@@ -248,4 +248,21 @@ describe('RolesManagementView', () => {
       expect(screen.getByText('Error de red en roles')).toBeInTheDocument();
     });
   });
+
+  it('[DEF-M-10] la tarjeta no es un botón y sus acciones son botones hermanos', async () => {
+    render(<RolesManagementView token="test-token" onRolesChanged={vi.fn()} />);
+    await waitFor(() => expect(screen.getByText('Barista')).toBeInTheDocument());
+
+    const editBtn = screen.getByRole('button', { name: 'Ver o editar rol Barista' });
+    const deleteBtn = screen.getByRole('button', { name: 'Eliminar rol Barista' });
+    // Ningún botón está dentro de otro control interactivo.
+    expect(document.querySelector('[role="button"] button')).toBeNull();
+    expect(editBtn.parentElement?.closest('button, [role="button"]')).toBeNull();
+    expect(deleteBtn.parentElement?.closest('button, [role="button"]')).toBeNull();
+
+    // Con teclado se abre el detalle desde el botón "Ver / editar".
+    editBtn.focus();
+    fireEvent.click(editBtn);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
 });
