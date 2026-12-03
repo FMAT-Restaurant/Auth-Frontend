@@ -41,8 +41,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check formatting (Prettier)
+        run: npm run format:check
+
       - name: Check linting
         run: npm run lint
+
+      # Falla si hay dependencias de producción con vulnerabilidades altas o críticas.
+      - name: Audit dependencies (npm audit)
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Run unit tests with coverage
         run: npm run test:cov
