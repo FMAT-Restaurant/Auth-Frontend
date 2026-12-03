@@ -238,8 +238,9 @@ main.fmat-layout-main.fmat-layout-main--flush {
     width: 100%;
   }
 
+  /* !important para ganarle al padding móvil de .fmat-layout-main (también !important). */
   main.fmat-layout-main.fmat-layout-main--flush {
-    padding: 60px 0 0 0;
+    padding: 60px 0 0 0 !important;
   }
 }
 

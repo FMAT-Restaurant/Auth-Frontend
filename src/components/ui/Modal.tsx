@@ -119,6 +119,7 @@ export const Modal: React.FC<ModalProps> = ({
             <button
               type="button"
               onClick={onClose}
+              aria-label="Cerrar"
               style={{
                 background: 'none',
                 border: 'none',

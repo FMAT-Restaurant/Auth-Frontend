@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sidebar, type NavModuleId } from './Sidebar';
 import { MenuIcon } from '../ui/Icons';
 import type { User } from '../../types/auth';
+import { FLUSH_MODULES } from './flushModules';
 
 interface AppLayoutProps {
   currentUser: User;
@@ -129,7 +130,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 
       {/* Área principal de contenido responsiva */}
       <main
-        className={`fmat-layout-main ${['sala', 'menu', 'inventario', 'ordenes', 'caja'].includes(activeModule) ? 'fmat-layout-main--flush' : ''}`}
+        className={`fmat-layout-main ${FLUSH_MODULES.includes(activeModule) ? 'fmat-layout-main--flush' : ''}`}
       >
         {children}
       </main>
