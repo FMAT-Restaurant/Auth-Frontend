@@ -26,6 +26,12 @@ COPY nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 
 # Destino del API Gateway para /api/ (sobrescribible con -e GATEWAY_UPSTREAM=...)
 ENV GATEWAY_UPSTREAM=http://fmat-api-gateway:8000
+# Servidor de cada microfrontend para /remote/<módulo>/ (sobrescribibles con -e).
+# Por defecto, los puertos de desarrollo de cada equipo en la máquina anfitriona.
+ENV REMOTE_SALA_UPSTREAM=http://host.docker.internal:5174     REMOTE_MENU_UPSTREAM=http://host.docker.internal:5173     REMOTE_INVENTARIO_UPSTREAM=http://host.docker.internal:5176     REMOTE_ORDENES_UPSTREAM=http://host.docker.internal:5177     REMOTE_COCINA_UPSTREAM=http://host.docker.internal:5179     REMOTE_CAJA_UPSTREAM=http://host.docker.internal:5178
+# La imagen de nginx calcula NGINX_LOCAL_RESOLVERS desde /etc/resolv.conf para
+# resolver nombres en cada petición (nginx arranca sin el Gateway encendido).
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 
 EXPOSE 80
 
