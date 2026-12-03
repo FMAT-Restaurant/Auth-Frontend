@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { injectAdminSession, setupConsoleMonitor } from './helpers';
+import { injectAdminSession, setupConsoleMonitor, abrirMenuSiEsMovil } from './helpers';
 
 test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () => {
   test.beforeEach(async ({ page }) => {
@@ -77,12 +77,18 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
           },
           {
             code: 'CHEF_MASTER',
-            name: 'Chef Ejecutivo',
-            description: 'Control de comandas de cocina y KDS',
+            name: 'Chef / Cocina',
+            description: 'Control de pantalla KDS, preparación de comandas y estado de platillos',
+            // Mismos códigos que el catálogo real (Auth-Backend, roles.service.ts).
             permissions: [
-              'kitchen:kds:view',
-              'kitchen:order:start_preparation',
-              'kitchen:order:mark_ready',
+              'kitchen:queues:view',
+              'kitchen:orders:start_preparation',
+              'kitchen:items:ready',
+              'kitchen:orders:ready',
+              'kitchen:items:reject',
+              'kitchen:items:cancel',
+              'kitchen:orders:void_error',
+              'orders:orders:view',
             ],
           },
         ]),
@@ -123,6 +129,7 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
     const monitor = setupConsoleMonitor(page);
     await page.goto('/');
 
+    await abrirMenuSiEsMovil(page);
     await page.getByRole('button', { name: /Personal y Roles/i }).click();
 
     // Título de la vista
@@ -148,6 +155,7 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
 
   test('Formulario de alta de nuevo empleado: apertura, validación y campos', async ({ page }) => {
     await page.goto('/');
+    await abrirMenuSiEsMovil(page);
     await page.getByRole('button', { name: /Personal y Roles/i }).click();
 
     // Abrir formulario
@@ -169,6 +177,7 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
   test('Pestaña de Roles y Permisos por Microservicio', async ({ page }) => {
     const monitor = setupConsoleMonitor(page);
     await page.goto('/');
+    await abrirMenuSiEsMovil(page);
     await page.getByRole('button', { name: /Personal y Roles/i }).click();
 
     // Cambiar a la pestaña de roles (es un rol tab)
@@ -178,7 +187,7 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
     // Verificar roles renderizados
     await expect(page.getByRole('heading', { name: 'Mesero' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Host / Anfitrión' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Chef Ejecutivo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Chef / Cocina' })).toBeVisible();
 
     // Abrir modal de creación de rol para inspeccionar catálogo de permisos por microservicio
     const newRoleBtn = page.getByRole('button', { name: /\+ Crear Nuevo Rol/i });
@@ -198,6 +207,7 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
 
   test('Drawer lateral de detalle de colaborador', async ({ page }) => {
     await page.goto('/');
+    await abrirMenuSiEsMovil(page);
     await page.getByRole('button', { name: /Personal y Roles/i }).click();
 
     // Clic en la fila de Carlos López para abrir su expediente

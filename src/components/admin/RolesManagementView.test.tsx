@@ -32,7 +32,7 @@ const mockRoles = [
     code: 'GESTOR_MENU',
     name: 'Gestor de Menú',
     description: 'Administra platillos y carta',
-    permissions: ['menu:dishes:manage'],
+    permissions: ['menu:entries:write'],
     isSystemRole: true,
   },
 ];
@@ -51,7 +51,7 @@ const mockCatalog = [
     serviceName: 'Menú y Carta',
     permissions: [
       {
-        code: 'menu:dishes:manage',
+        code: 'menu:entries:write',
         label: 'Modificar platillos',
         description: 'Crear y editar platillos',
       },
@@ -80,7 +80,7 @@ describe('RolesManagementView', () => {
     expect(screen.getByText('Acceso Total (*)')).toBeInTheDocument();
     expect(screen.getAllByText('1 permiso')).toHaveLength(2);
     expect(screen.queryByText('orders:view')).not.toBeInTheDocument();
-    expect(screen.queryByText('menu:dishes:manage')).not.toBeInTheDocument();
+    expect(screen.queryByText('menu:entries:write')).not.toBeInTheDocument();
   });
 
   it('filters roles by microservice sidebar and search query (name or permission parts)', async () => {
@@ -99,10 +99,10 @@ describe('RolesManagementView', () => {
     expect(screen.getByText('Administrador')).toBeInTheDocument();
     expect(screen.queryByText('Barista')).not.toBeInTheDocument();
 
-    // Volver a Todos y buscar por parte del permiso ("dishes")
+    // Volver a Todos y buscar por parte del permiso ("entries")
     fireEvent.click(within(sidebar).getByText('Todos'));
     const searchInput = screen.getByLabelText('Buscar roles o permisos');
-    fireEvent.change(searchInput, { target: { value: 'dishes' } });
+    fireEvent.change(searchInput, { target: { value: 'entries' } });
 
     expect(screen.getByText('Gestor de Menú')).toBeInTheDocument();
     expect(screen.queryByText('Barista')).not.toBeInTheDocument();
@@ -247,5 +247,22 @@ describe('RolesManagementView', () => {
     await waitFor(() => {
       expect(screen.getByText('Error de red en roles')).toBeInTheDocument();
     });
+  });
+
+  it('[DEF-M-10] la tarjeta no es un botón y sus acciones son botones hermanos', async () => {
+    render(<RolesManagementView token="test-token" onRolesChanged={vi.fn()} />);
+    await waitFor(() => expect(screen.getByText('Barista')).toBeInTheDocument());
+
+    const editBtn = screen.getByRole('button', { name: 'Ver o editar rol Barista' });
+    const deleteBtn = screen.getByRole('button', { name: 'Eliminar rol Barista' });
+    // Ningún botón está dentro de otro control interactivo.
+    expect(document.querySelector('[role="button"] button')).toBeNull();
+    expect(editBtn.parentElement?.closest('button, [role="button"]')).toBeNull();
+    expect(deleteBtn.parentElement?.closest('button, [role="button"]')).toBeNull();
+
+    // Con teclado se abre el detalle desde el botón "Ver / editar".
+    editBtn.focus();
+    fireEvent.click(editBtn);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 });

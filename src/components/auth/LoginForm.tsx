@@ -293,7 +293,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, onRequirePasswo
               padding: '10px 12px',
               backgroundColor: 'rgba(16, 185, 129, 0.12)',
               border: '1px solid rgba(16, 185, 129, 0.3)',
-              color: '#059669',
+              color: 'var(--color-success)',
               borderRadius: 'var(--radius-control)',
               fontSize: '13px',
               fontWeight: 600,
@@ -385,7 +385,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, onRequirePasswo
                     backgroundColor: 'rgba(16, 185, 129, 0.12)',
                     border: '1px solid rgba(16, 185, 129, 0.3)',
                     borderRadius: 'var(--radius-control)',
-                    color: '#059669',
+                    color: 'var(--color-success)',
                     fontSize: '13px',
                     fontWeight: 600,
                   }}

@@ -2,6 +2,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Sidebar } from './Sidebar';
 import { AppLayout } from './AppLayout';
+import { FLUSH_MODULES } from './flushModules';
 import { DashboardHomeView } from '../dashboard/DashboardHomeView';
 import { ChangePasswordModal } from '../auth/ChangePasswordModal';
 import { authApi } from '../../services/authApi';
@@ -162,5 +163,36 @@ describe('Layout, DashboardHomeView, and ChangePasswordModal', () => {
       );
       expect(onSuccess).toHaveBeenCalledWith('new-jwt', undefined);
     });
+  });
+});
+
+describe('[OBS-M-08] AppLayout: módulos federados sin márgenes', () => {
+  it.each(FLUSH_MODULES)('el módulo %s usa el área completa', (moduleId) => {
+    const { container } = render(
+      <AppLayout
+        currentUser={adminUser}
+        activeModule={moduleId}
+        onSelectModule={vi.fn()}
+        onLogout={vi.fn()}
+      >
+        <div>Remoto</div>
+      </AppLayout>,
+    );
+    expect(container.querySelector('main')).toHaveClass('fmat-layout-main--flush');
+  });
+
+  it('incluye la cocina (KDS) y deja con márgenes las vistas propias', () => {
+    expect(FLUSH_MODULES).toContain('cocina');
+    const { container } = render(
+      <AppLayout
+        currentUser={adminUser}
+        activeModule="perfil"
+        onSelectModule={vi.fn()}
+        onLogout={vi.fn()}
+      >
+        <div>Perfil</div>
+      </AppLayout>,
+    );
+    expect(container.querySelector('main')).not.toHaveClass('fmat-layout-main--flush');
   });
 });

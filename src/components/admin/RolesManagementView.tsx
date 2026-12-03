@@ -426,18 +426,13 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
                   const permCount = role.permissions?.length || 0;
 
                   return (
+                    // La tarjeta no es un control (DEF-M-10): "Ver / editar" y "Eliminar"
+                    // son botones hermanos. El clic en el resto de la tarjeta es un
+                    // atajo de ratón; con teclado se usa el botón "Ver / editar".
                     <Card
                       key={role.code}
                       padding="md"
                       onClick={() => setSelectedRole(role)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setSelectedRole(role);
-                        }
-                      }}
                       style={{
                         display: 'flex',
                         flexDirection: 'column',
@@ -513,6 +508,7 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
                                 setRoleToDelete(role);
                               }}
                               title="Eliminar rol personalizado"
+                              aria-label={`Eliminar rol ${role.name}`}
                               style={{
                                 background: 'none',
                                 border: 'none',
@@ -575,9 +571,26 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
                           </span>
                         )}
 
-                        <span style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedRole(role);
+                          }}
+                          aria-label={`Ver o editar rol ${role.name}`}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            padding: '2px 4px',
+                            cursor: 'pointer',
+                            color: 'var(--color-primary)',
+                            fontWeight: 600,
+                            fontSize: '12px',
+                            borderRadius: 'var(--radius-sm)',
+                          }}
+                        >
                           Ver / editar →
-                        </span>
+                        </button>
                       </div>
                     </Card>
                   );
@@ -692,11 +705,10 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
             </Button>
             <Button
               type="button"
-              variant="primary"
+              variant="destructive"
               size="md"
               isLoading={isDeleting}
               onClick={handleDeleteRole}
-              style={{ backgroundColor: 'var(--color-error)' }}
             >
               Eliminar rol
             </Button>

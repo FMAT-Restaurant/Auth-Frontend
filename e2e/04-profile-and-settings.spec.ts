@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { injectAdminSession, setupConsoleMonitor } from './helpers';
+import { injectAdminSession, setupConsoleMonitor, abrirMenuSiEsMovil } from './helpers';
 
 test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
   test.beforeEach(async ({ page }) => {
@@ -29,6 +29,7 @@ test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
 
     // Navegar a perfil usando el botón de usuario del sidebar
     const profileBtn = page.locator('button[title="Ver perfil y configuración"]');
+    await abrirMenuSiEsMovil(page);
     await profileBtn.click();
 
     await expect(page.getByText('Perfil y Configuración')).toBeVisible();
@@ -49,6 +50,7 @@ test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
   test('Cambio de tema visual desde el Perfil', async ({ page }) => {
     await page.goto('/');
     const profileBtn = page.locator('button[title="Ver perfil y configuración"]');
+    await abrirMenuSiEsMovil(page);
     await profileBtn.click();
 
     // Buscar selector de tema en Apariencia
@@ -77,6 +79,7 @@ test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
   }) => {
     await page.goto('/');
     const profileBtn = page.locator('button[title="Ver perfil y configuración"]');
+    await abrirMenuSiEsMovil(page);
     await profileBtn.click();
 
     // Botón de eliminar mi cuenta

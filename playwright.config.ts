@@ -35,10 +35,19 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
         timeout: 120 * 1000,
       },
+  // DEF-M-12: escritorio en Chromium y WebKit (Safari) más una vista móvil 375×667.
   projects: [
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'mobile-375',
+      use: { ...devices['Pixel 5'], viewport: { width: 375, height: 667 } },
     },
   ],
 });

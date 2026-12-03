@@ -148,7 +148,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               width: '32px',
               height: '32px',
               borderRadius: 'var(--radius-control)',
-              backgroundColor: 'var(--color-primary)',
+              backgroundColor: 'var(--color-primary-solid)',
               color: '#FFFFFF',
               display: 'flex',
               alignItems: 'center',

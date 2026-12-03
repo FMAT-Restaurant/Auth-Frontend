@@ -125,14 +125,19 @@ export default defineConfig(({ mode }) => {
       globals: true,
       environment: 'jsdom',
       setupFiles: './src/setupTests.ts',
+      // theme.contrast.test.ts lee los tokens de index.css con ?raw.
+      css: { include: [/index\.css/] },
       exclude: ['e2e/**', 'node_modules/**'],
       coverage: {
         provider: 'v8',
         reporter: ['text', 'lcov', 'html'],
         reportsDirectory: './coverage',
         // Mínimo exigido por QA (H-AUTH-B03): npm run test:cov falla por debajo.
+        // DEF-M-11: las cuatro métricas por encima del 85 % del plan de pruebas.
         thresholds: {
           statements: 85,
+          branches: 85,
+          functions: 85,
           lines: 85,
         },
         include: ['src/**/*.{ts,tsx}'],

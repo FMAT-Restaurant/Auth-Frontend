@@ -389,7 +389,9 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
                     width: '44px',
                     height: '44px',
                     borderRadius: '50%',
-                    backgroundColor: isSelected ? 'var(--color-primary)' : 'var(--color-canvas)',
+                    backgroundColor: isSelected
+                      ? 'var(--color-primary-solid)'
+                      : 'var(--color-canvas)',
                     color: isSelected ? '#FFFFFF' : 'var(--color-text)',
                     display: 'flex',
                     alignItems: 'center',

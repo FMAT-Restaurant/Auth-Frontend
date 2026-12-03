@@ -322,7 +322,7 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
                 backgroundColor: isActive
                   ? 'rgba(16, 185, 129, 0.15)'
                   : 'rgba(107, 114, 128, 0.15)',
-                color: isActive ? '#059669' : '#6b7280',
+                color: isActive ? 'var(--color-success)' : 'var(--color-muted)',
                 transition: 'all 0.15s ease-in-out',
               }}
             >
@@ -347,7 +347,7 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <KeyIcon
                 size={18}
-                style={{ color: tempPassword ? 'var(--color-primary)' : '#059669' }}
+                style={{ color: tempPassword ? 'var(--color-primary)' : 'var(--color-success)' }}
               />
               <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-ink)' }}>
                 {tempPassword ? 'Contraseña Temporal' : 'Contraseña Personalizada'}
@@ -362,7 +362,7 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
                 backgroundColor: tempPassword
                   ? 'rgba(234, 88, 12, 0.15)'
                   : 'rgba(16, 185, 129, 0.15)',
-                color: tempPassword ? 'var(--color-primary)' : '#059669',
+                color: tempPassword ? 'var(--color-primary)' : 'var(--color-success)',
               }}
             >
               {tempPassword ? 'Pendiente de cambio' : 'Activa por el usuario'}
@@ -650,11 +650,10 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
             </Button>
             <Button
               type="button"
-              variant="primary"
+              variant="destructive"
               size="md"
               isLoading={isDeleting}
               onClick={handleConfirmDelete}
-              style={{ backgroundColor: 'var(--color-error)' }}
             >
               Sí, eliminar definitivamente
             </Button>
