@@ -134,3 +134,14 @@ export async function injectStaffSession(page: Page, roles: string[] = ['MESERO'
     allowedViews: viewsForRoles(roles),
   });
 }
+
+/**
+ * En pantallas < 1024px la barra lateral vive en un drawer oculto (DEF-M-12, proyecto
+ * mobile-375). Lo abre solo en esos anchos; en escritorio no hace nada.
+ */
+export async function abrirMenuSiEsMovil(page: Page) {
+  const ancho = page.viewportSize()?.width ?? 1280;
+  if (ancho < 1024) {
+    await page.getByRole('button', { name: /Abrir navegación lateral/i }).click();
+  }
+}
