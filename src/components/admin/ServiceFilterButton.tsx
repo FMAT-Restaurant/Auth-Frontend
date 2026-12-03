@@ -57,9 +57,7 @@ export const ServiceFilterButton: React.FC<ServiceFilterButtonProps> = ({
           flexShrink: 0,
           padding: compact ? '1px 6px' : '2px 7px',
           borderRadius: '999px',
-          backgroundColor: highlightBadge
-            ? 'rgba(234, 88, 12, 0.16)'
-            : 'rgba(107, 114, 128, 0.12)',
+          backgroundColor: highlightBadge ? 'rgba(234, 88, 12, 0.16)' : 'rgba(107, 114, 128, 0.12)',
           color: highlightBadge ? 'var(--color-primary)' : 'var(--color-muted)',
         }}
       >

@@ -104,7 +104,9 @@ describe('StaffManagementView', () => {
 
     // Intentar crear sin rol muestra error y no llama a la API
     fireEvent.click(screen.getByText('Crear Colaborador'));
-    expect(screen.getByText('Debes seleccionar al menos un rol operativo para el colaborador')).toBeInTheDocument();
+    expect(
+      screen.getByText('Debes seleccionar al menos un rol operativo para el colaborador'),
+    ).toBeInTheDocument();
     expect(authApi.createStaff).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByLabelText(/Mesero/i));

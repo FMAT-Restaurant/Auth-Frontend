@@ -1,33 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   /* Paleta Base FMAT Restaurant v2.0 (Light Mode) */
-  --color-primary: #C2410C;
-  --color-primary-hover: #9A3412;
-  --color-primary-soft: #FFF7ED;
-  --color-accent: #F97316;
-  
+  --color-primary: #c2410c;
+  --color-primary-hover: #9a3412;
+  --color-primary-soft: #fff7ed;
+  --color-accent: #f97316;
+
   --color-ink: #111827;
   --color-text: #374151;
-  --color-muted: #6B7280;
-  --color-border: #E5E7EB;
-  --color-canvas: #F8FAFC;
-  --color-surface: #FFFFFF;
-  --color-surface-elevated: #F1F5F9;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f1f5f9;
 
   /* Estados */
-  --color-success: #16A34A;
-  --color-success-bg: #F0FDF4;
-  --color-warning: #D97706;
-  --color-warning-bg: #FFFBEB;
-  --color-error: #DC2626;
-  --color-error-bg: #FEF2F2;
-  --color-info: #2563EB;
-  --color-info-bg: #EFF6FF;
+  --color-success: #16a34a;
+  --color-success-bg: #f0fdf4;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+  --color-error: #dc2626;
+  --color-error-bg: #fef2f2;
+  --color-info: #2563eb;
+  --color-info-bg: #eff6ff;
 
   /* Medidas, Radios y Espaciado */
   --radius-control: 8px;
@@ -40,7 +38,14 @@
   --shadow-modal: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 
   /* Tipografía */
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   color: var(--color-text);
   background-color: var(--color-canvas);
   line-height: 1.5;
@@ -52,29 +57,29 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   /* Paleta Dark Mode: Warm Obsidian / Espresso & Burnt Copper (Inspirada en Guía de Referencia) */
-  --color-primary: #E06A3B;
-  --color-primary-hover: #F07C48;
+  --color-primary: #e06a3b;
+  --color-primary-hover: #f07c48;
   --color-primary-soft: rgba(224, 106, 59, 0.16);
-  --color-accent: #FB923C;
+  --color-accent: #fb923c;
 
-  --color-ink: #FFFFFF;
-  --color-text: #E8E3DF;
-  --color-muted: #9C9288;
-  --color-border: #2C2420;
-  --color-canvas: #0A0908;
+  --color-ink: #ffffff;
+  --color-text: #e8e3df;
+  --color-muted: #9c9288;
+  --color-border: #2c2420;
+  --color-canvas: #0a0908;
   --color-surface: #161311;
-  --color-surface-elevated: #221D19;
+  --color-surface-elevated: #221d19;
 
   /* Estados con fondo oscuro adaptativo */
-  --color-success: #22C55E;
+  --color-success: #22c55e;
   --color-success-bg: rgba(34, 197, 94, 0.15);
-  --color-warning: #F59E0B;
+  --color-warning: #f59e0b;
   --color-warning-bg: rgba(245, 158, 11, 0.15);
-  --color-error: #EF4444;
+  --color-error: #ef4444;
   --color-error-bg: rgba(239, 68, 68, 0.15);
-  --color-info: #3B82F6;
+  --color-info: #3b82f6;
   --color-info-bg: rgba(59, 130, 246, 0.15);
 
   /* Sombras cálidas para fondo oscuro */
@@ -82,8 +87,9 @@
   --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 10px 10px -5px rgba(0, 0, 0, 0.7);
 }
 
-[data-theme="dark"] body {
-  background: radial-gradient(ellipse at 50% 0%, rgba(224, 106, 59, 0.08) 0%, transparent 60%), #0A0908;
+[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(224, 106, 59, 0.08) 0%, transparent 60%), #0a0908;
   background-attachment: fixed;
 }
 
@@ -96,12 +102,20 @@ body {
 }
 
 /* Transiciones suaves para botones e inputs */
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
   transition: all 0.15s ease-in-out;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--color-ink);
 }
 
@@ -165,7 +179,9 @@ h1, h2, h3, h4, h5, h6 {
   padding: 32px 40px;
   background-color: var(--color-canvas);
   overflow-y: auto;
-  transition: margin-left 0.2s ease-in-out, padding 0.2s ease-in-out;
+  transition:
+    margin-left 0.2s ease-in-out,
+    padding 0.2s ease-in-out;
 }
 
 main.fmat-layout-main.fmat-layout-main--flush {
@@ -175,7 +191,9 @@ main.fmat-layout-main.fmat-layout-main--flush {
 @media (max-width: 1023px) {
   .fmat-sidebar {
     transform: translateX(-100%);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.3),
+      0 8px 10px -6px rgba(0, 0, 0, 0.3);
   }
 
   .fmat-sidebar.fmat-sidebar--open {
@@ -215,11 +233,19 @@ main.fmat-layout-main.fmat-layout-main--flush {
 }
 
 @keyframes fmatFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fmatSlideLeft {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }

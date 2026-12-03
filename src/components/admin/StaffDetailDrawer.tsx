@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Drawer, Button, Input, Modal, KeyIcon, CopyIcon, TrashIcon, CheckIcon, AlertCircleIcon } from '../ui';
+import {
+  Drawer,
+  Button,
+  Input,
+  Modal,
+  KeyIcon,
+  CopyIcon,
+  TrashIcon,
+  CheckIcon,
+  AlertCircleIcon,
+} from '../ui';
 import type { User, RoleDefinition } from '../../types/auth';
 
 export interface StaffDetailDrawerProps {
@@ -7,7 +17,10 @@ export interface StaffDetailDrawerProps {
   collaborator: User | null;
   availableRoles: RoleDefinition[];
   onClose: () => void;
-  onSave: (id: string, updatedData: { firstName: string; lastName: string; roles: string[]; isActive: boolean }) => Promise<void>;
+  onSave: (
+    id: string,
+    updatedData: { firstName: string; lastName: string; roles: string[]; isActive: boolean },
+  ) => Promise<void>;
   onResetPassword: (id: string) => Promise<{ temporaryPassword?: string }>;
   onDelete: (id: string) => Promise<void>;
 }
@@ -151,11 +164,22 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
       <Drawer
         isOpen={isOpen}
         onClose={onClose}
-        title={`${collaborator.firstName || ''} ${collaborator.lastName || ''}`.trim() || collaborator.displayName}
+        title={
+          `${collaborator.firstName || ''} ${collaborator.lastName || ''}`.trim() ||
+          collaborator.displayName
+        }
         subtitle="Expediente de Personal Operativo"
         width="480px"
         footer={
-          <div style={{ display: 'flex', gap: '10px', width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div
+            style={{
+              display: 'flex',
+              gap: '10px',
+              width: '100%',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
             <Button
               type="button"
               variant="outline"
@@ -242,11 +266,26 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
           }}
         >
           <div>
-            <div style={{ fontSize: '11px', color: 'var(--color-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.5px' }}>
+            <div
+              style={{
+                fontSize: '11px',
+                color: 'var(--color-muted)',
+                textTransform: 'uppercase',
+                fontWeight: 700,
+                letterSpacing: '0.5px',
+              }}
+            >
               Staff ID Operativo
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-              <span style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-ink)', fontFamily: 'monospace' }}>
+              <span
+                style={{
+                  fontSize: '16px',
+                  fontWeight: 700,
+                  color: 'var(--color-ink)',
+                  fontFamily: 'monospace',
+                }}
+              >
                 {collaborator.staffId}
               </span>
               <button
@@ -280,7 +319,9 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
                 cursor: 'pointer',
                 fontSize: '12px',
                 fontWeight: 600,
-                backgroundColor: isActive ? 'rgba(16, 185, 129, 0.15)' : 'rgba(107, 114, 128, 0.15)',
+                backgroundColor: isActive
+                  ? 'rgba(16, 185, 129, 0.15)'
+                  : 'rgba(107, 114, 128, 0.15)',
                 color: isActive ? '#059669' : '#6b7280',
                 transition: 'all 0.15s ease-in-out',
               }}
@@ -304,7 +345,10 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <KeyIcon size={18} style={{ color: tempPassword ? 'var(--color-primary)' : '#059669' }} />
+              <KeyIcon
+                size={18}
+                style={{ color: tempPassword ? 'var(--color-primary)' : '#059669' }}
+              />
               <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-ink)' }}>
                 {tempPassword ? 'Contraseña Temporal' : 'Contraseña Personalizada'}
               </span>
@@ -315,7 +359,9 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
                 padding: '2px 8px',
                 borderRadius: '999px',
                 fontWeight: 600,
-                backgroundColor: tempPassword ? 'rgba(234, 88, 12, 0.15)' : 'rgba(16, 185, 129, 0.15)',
+                backgroundColor: tempPassword
+                  ? 'rgba(234, 88, 12, 0.15)'
+                  : 'rgba(16, 185, 129, 0.15)',
                 color: tempPassword ? 'var(--color-primary)' : '#059669',
               }}
             >
@@ -325,8 +371,16 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
 
           {tempPassword ? (
             <div>
-              <p style={{ fontSize: '12px', color: 'var(--color-muted)', margin: '0 0 10px', lineHeight: 1.4 }}>
-                Esta contraseña temporal fue generada por el backend. El colaborador aún no la ha reemplazado:
+              <p
+                style={{
+                  fontSize: '12px',
+                  color: 'var(--color-muted)',
+                  margin: '0 0 10px',
+                  lineHeight: 1.4,
+                }}
+              >
+                Esta contraseña temporal fue generada por el backend. El colaborador aún no la ha
+                reemplazado:
               </p>
               <div
                 style={{
@@ -339,7 +393,14 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
                   border: '1px solid var(--color-border)',
                 }}
               >
-                <code style={{ fontSize: '15px', fontWeight: 700, color: 'var(--color-ink)', letterSpacing: '1px' }}>
+                <code
+                  style={{
+                    fontSize: '15px',
+                    fontWeight: 700,
+                    color: 'var(--color-ink)',
+                    letterSpacing: '1px',
+                  }}
+                >
                   {tempPassword}
                 </code>
                 <Button
@@ -355,8 +416,11 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
               </div>
             </div>
           ) : (
-            <p style={{ fontSize: '12px', color: 'var(--color-muted)', margin: 0, lineHeight: 1.4 }}>
-              El colaborador ya completó su primer inicio de sesión y reemplazó su contraseña temporal. Por privacidad y seguridad criptográfica, esta ya no es visible.
+            <p
+              style={{ fontSize: '12px', color: 'var(--color-muted)', margin: 0, lineHeight: 1.4 }}
+            >
+              El colaborador ya completó su primer inicio de sesión y reemplazó su contraseña
+              temporal. Por privacidad y seguridad criptográfica, esta ya no es visible.
             </p>
           )}
 
@@ -419,8 +483,17 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
         </div>
 
         {/* Formulario de Datos Personales */}
-        <form onSubmit={handleSaveChanges} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px' }}>
+        <form
+          onSubmit={handleSaveChanges}
+          style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+              gap: '12px',
+            }}
+          >
             <Input
               label="Nombre(s)"
               value={firstName}
@@ -439,7 +512,16 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
 
           {/* Selector de Roles Operativos */}
           <div role="group" aria-labelledby="staff-roles-heading">
-            <span id="staff-roles-heading" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-ink)', display: 'block', marginBottom: '8px' }}>
+            <span
+              id="staff-roles-heading"
+              style={{
+                fontSize: '13px',
+                fontWeight: 600,
+                color: 'var(--color-ink)',
+                display: 'block',
+                marginBottom: '8px',
+              }}
+            >
               Roles Operativos Asignados (al menos uno) *
             </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -456,8 +538,12 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
                         justifyContent: 'space-between',
                         padding: '10px 14px',
                         borderRadius: 'var(--radius-control)',
-                        border: isChecked ? '1px solid var(--color-primary)' : '1px solid var(--color-border)',
-                        backgroundColor: isChecked ? 'rgba(234, 88, 12, 0.04)' : 'var(--color-surface)',
+                        border: isChecked
+                          ? '1px solid var(--color-primary)'
+                          : '1px solid var(--color-border)',
+                        backgroundColor: isChecked
+                          ? 'rgba(234, 88, 12, 0.04)'
+                          : 'var(--color-surface)',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease-in-out',
                       }}
@@ -475,7 +561,9 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
                           }}
                         />
                         <div>
-                          <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-ink)' }}>
+                          <div
+                            style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-ink)' }}
+                          >
                             {role.name}
                           </div>
                           {role.description && (
@@ -535,9 +623,12 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
           Se generará una nueva contraseña temporal aleatoria en el backend para{' '}
           <strong style={{ color: 'var(--color-ink)' }}>
             {collaborator.firstName} {collaborator.lastName} ({collaborator.staffId})
-          </strong>.
-          <br /><br />
-          Esta acción cerrará de inmediato cualquier sesión activa del colaborador y deberás entregarle la nueva contraseña para que vuelva a iniciar sesión.
+          </strong>
+          .
+          <br />
+          <br />
+          Esta acción cerrará de inmediato cualquier sesión activa del colaborador y deberás
+          entregarle la nueva contraseña para que vuelva a iniciar sesión.
         </p>
       </Modal>
 
@@ -574,9 +665,12 @@ export const StaffDetailDrawer: React.FC<StaffDetailDrawerProps> = ({
           ¿Estás seguro de que deseas eliminar permanentemente a{' '}
           <strong style={{ color: 'var(--color-ink)' }}>
             {collaborator.firstName} {collaborator.lastName} ({collaborator.staffId})
-          </strong>?
-          <br /><br />
-          Esta acción es <strong style={{ color: 'var(--color-error)' }}>irreversible</strong>. Se eliminarán sus credenciales, perfil y sesiones de la base de datos.
+          </strong>
+          ?
+          <br />
+          <br />
+          Esta acción es <strong style={{ color: 'var(--color-error)' }}>irreversible</strong>. Se
+          eliminarán sus credenciales, perfil y sesiones de la base de datos.
         </p>
       </Modal>
     </>

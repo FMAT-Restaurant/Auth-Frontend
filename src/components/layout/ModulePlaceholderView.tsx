@@ -75,6 +75,68 @@ interface RemoteErrorBoundaryState {
   error: Error | null;
 }
 
+/** Pantalla de error de conexión con el microfrontend y botón para reintentar. */
+const ConnectionErrorScreen: React.FC<{
+  title: string;
+  onRetry: () => void;
+  children: React.ReactNode;
+}> = ({ title, onRetry, children }) => (
+  <div
+    style={{
+      flex: 1,
+      width: '100%',
+      minHeight: '80vh',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '32px 20px',
+      textAlign: 'center',
+    }}
+  >
+    <div
+      style={{
+        width: '64px',
+        height: '64px',
+        borderRadius: '50%',
+        backgroundColor: 'var(--color-error-bg)',
+        color: 'var(--color-error)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginBottom: '20px',
+      }}
+    >
+      <AlertCircleIcon size={32} />
+    </div>
+    <h2
+      style={{
+        fontSize: '22px',
+        fontWeight: 700,
+        color: 'var(--color-ink)',
+        marginBottom: '8px',
+      }}
+    >
+      {title}
+    </h2>
+    <p
+      style={{
+        fontSize: '14px',
+        color: 'var(--color-muted)',
+        maxWidth: '460px',
+        marginBottom: '24px',
+        lineHeight: 1.5,
+      }}
+    >
+      {children}
+    </p>
+    <Button variant="primary" size="md" onClick={onRetry}>
+      <LoaderIcon size={16} />
+      <span style={{ marginLeft: '8px' }}>Volver a intentar</span>
+    </Button>
+  </div>
+);
+
 class RemoteErrorBoundary extends Component<RemoteErrorBoundaryProps, RemoteErrorBoundaryState> {
   constructor(props: RemoteErrorBoundaryProps) {
     super(props);
@@ -92,52 +154,16 @@ class RemoteErrorBoundary extends Component<RemoteErrorBoundaryProps, RemoteErro
   render() {
     if (this.state.hasError) {
       return (
-        <div
-          style={{
-            flex: 1,
-            width: '100%',
-            minHeight: '80vh',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '32px 20px',
-            textAlign: 'center',
+        <ConnectionErrorScreen
+          title="Falló la conexión con el servicio"
+          onRetry={() => {
+            this.setState({ hasError: false, error: null });
+            void this.props.onRetry();
           }}
         >
-          <div
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--color-error-bg)',
-              color: 'var(--color-error)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '20px',
-            }}
-          >
-            <AlertCircleIcon size={32} />
-          </div>
-          <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-ink)', marginBottom: '8px' }}>
-            Falló la conexión con el servicio
-          </h2>
-          <p style={{ fontSize: '14px', color: 'var(--color-muted)', maxWidth: '460px', marginBottom: '24px', lineHeight: 1.5 }}>
-            Ocurrió un problema al cargar el {this.props.title}. Por favor verifica que el servicio esté activo e inténtalo nuevamente.
-          </p>
-          <Button
-            variant="primary"
-            size="md"
-            onClick={() => {
-              this.setState({ hasError: false, error: null });
-              void this.props.onRetry();
-            }}
-          >
-            <LoaderIcon size={16} />
-            <span style={{ marginLeft: '8px' }}>Volver a intentar</span>
-          </Button>
-        </div>
+          Ocurrió un problema al cargar el {this.props.title}. Por favor verifica que el servicio
+          esté activo e inténtalo nuevamente.
+        </ConnectionErrorScreen>
       );
     }
     return this.props.children;
@@ -166,9 +192,7 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
     caja: import.meta.env.VITE_REMOTE_CAJA_URL,
   };
 
-  const remoteEntryUrl =
-    remoteUrlEnvMap[moduleId] ||
-    `/remote/${moduleId}/assets/remoteEntry.js`;
+  const remoteEntryUrl = remoteUrlEnvMap[moduleId] || `/remote/${moduleId}/assets/remoteEntry.js`;
 
   const loadModule = useCallback(async () => {
     setStatus('loading');
@@ -185,7 +209,9 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
       // la pantalla "Falló la conexión"), así que se registra como advertencia y no
       // como error no controlado.
       const reason = err instanceof Error ? err.message : String(err);
-      console.warn(`[Microfrontends] ${info.remoteName} no disponible en ${remoteEntryUrl} (${reason})`);
+      console.warn(
+        `[Microfrontends] ${info.remoteName} no disponible en ${remoteEntryUrl} (${reason})`,
+      );
       setStatus('offline');
     }
   }, [remoteEntryUrl, info.loadComponent, info.remoteName]);
@@ -221,45 +247,10 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
   // 2. Pantalla de fallo de conexión con botón "Volver a intentar"
   if (status === 'offline') {
     return (
-      <div
-        style={{
-          flex: 1,
-          width: '100%',
-          minHeight: '80vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '32px 20px',
-          textAlign: 'center',
-        }}
-      >
-        <div
-          style={{
-            width: '64px',
-            height: '64px',
-            borderRadius: '50%',
-            backgroundColor: 'var(--color-error-bg)',
-            color: 'var(--color-error)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: '20px',
-          }}
-        >
-          <AlertCircleIcon size={32} />
-        </div>
-        <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-ink)', marginBottom: '8px' }}>
-          Falló la conexión
-        </h2>
-        <p style={{ fontSize: '14px', color: 'var(--color-muted)', maxWidth: '460px', marginBottom: '24px', lineHeight: 1.5 }}>
-          No fue posible conectar con el <strong>{info.title}</strong>. El servidor remoto no responde o se encuentra fuera de línea.
-        </p>
-        <Button variant="primary" size="md" onClick={() => void loadModule()}>
-          <LoaderIcon size={16} />
-          <span style={{ marginLeft: '8px' }}>Volver a intentar</span>
-        </Button>
-      </div>
+      <ConnectionErrorScreen title="Falló la conexión" onRetry={() => void loadModule()}>
+        No fue posible conectar con el <strong>{info.title}</strong>. El servidor remoto no responde
+        o se encuentra fuera de línea.
+      </ConnectionErrorScreen>
     );
   }
 
@@ -288,7 +279,9 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
             </div>
           }
         >
-          {RemoteComponent && <RemoteComponent token={token} currentUser={currentUser} theme={theme} />}
+          {RemoteComponent && (
+            <RemoteComponent token={token} currentUser={currentUser} theme={theme} />
+          )}
         </Suspense>
       </RemoteErrorBoundary>
     </div>

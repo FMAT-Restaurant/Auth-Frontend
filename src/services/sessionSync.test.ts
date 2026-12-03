@@ -63,7 +63,10 @@ describe('sessionSync (#6: sesión en memoria entre pestañas)', () => {
     const tab = otherTab();
     tab.ch.addEventListener('message', (e) => {
       if ((e.data as { type: string }).type === 'request') {
-        tab.ch.postMessage({ type: 'session', session: { ...session, refreshToken: 'no', extra: 1 } });
+        tab.ch.postMessage({
+          type: 'session',
+          session: { ...session, refreshToken: 'no', extra: 1 },
+        });
       }
     });
 

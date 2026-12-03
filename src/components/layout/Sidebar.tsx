@@ -11,7 +11,8 @@ import {
 } from '../ui/Icons';
 import type { User } from '../../types/auth';
 
-export type NavModuleId = 'inicio' | 'sala' | 'menu' | 'inventario' | 'ordenes' | 'cocina' | 'caja' | 'personal' | 'perfil';
+export type NavModuleId =
+  'inicio' | 'sala' | 'menu' | 'inventario' | 'ordenes' | 'cocina' | 'caja' | 'personal' | 'perfil';
 
 interface NavItem {
   id: NavModuleId;
@@ -41,14 +42,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const serviceItems: NavItem[] = [
     { id: 'sala', label: 'Sala', icon: <ArmchairIcon size={18} />, requiredModule: 'sala' },
     { id: 'menu', label: 'Menú', icon: <MenuBookIcon size={18} />, requiredModule: 'menu' },
-    { id: 'inventario', label: 'Inventario', icon: <PackageIcon size={18} />, requiredModule: 'inventory' },
-    { id: 'ordenes', label: 'Órdenes (POS)', icon: <ReceiptIcon size={18} />, requiredModule: 'orders' },
-    { id: 'cocina', label: 'Cocina (KDS)', icon: <UtensilsIcon size={18} />, requiredModule: 'kitchen' },
+    {
+      id: 'inventario',
+      label: 'Inventario',
+      icon: <PackageIcon size={18} />,
+      requiredModule: 'inventory',
+    },
+    {
+      id: 'ordenes',
+      label: 'Órdenes (POS)',
+      icon: <ReceiptIcon size={18} />,
+      requiredModule: 'orders',
+    },
+    {
+      id: 'cocina',
+      label: 'Cocina (KDS)',
+      icon: <UtensilsIcon size={18} />,
+      requiredModule: 'kitchen',
+    },
     { id: 'caja', label: 'Caja', icon: <CreditCardIcon size={18} />, requiredModule: 'billing' },
   ];
 
   const managementItems: NavItem[] = [
-    { id: 'personal', label: 'Personal y Roles', icon: <SettingsIcon size={18} />, adminOnly: true },
+    {
+      id: 'personal',
+      label: 'Personal y Roles',
+      icon: <SettingsIcon size={18} />,
+      adminOnly: true,
+    },
   ];
 
   const isItemVisible = (item: NavItem) => {
@@ -56,9 +77,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (item.adminOnly) return false;
     if (!item.requiredModule) return true;
     const prefix = `${item.requiredModule}:`;
-    return currentUser.permissions.some(
-      (p) => p.startsWith(prefix) || p === '*'
-    );
+    return currentUser.permissions.some((p) => p.startsWith(prefix) || p === '*');
   };
 
   const visibleServiceItems = serviceItems.filter(isItemVisible);
@@ -241,9 +260,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             padding: '8px 10px',
             borderRadius: 'var(--radius-control)',
             backgroundColor:
-              activeModule === 'perfil'
-                ? 'var(--color-primary-soft)'
-                : 'var(--color-canvas)',
+              activeModule === 'perfil' ? 'var(--color-primary-soft)' : 'var(--color-canvas)',
             border:
               activeModule === 'perfil'
                 ? '1px solid var(--color-primary)'
@@ -271,11 +288,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               height: '36px',
               borderRadius: '50%',
               backgroundColor:
-                activeModule === 'perfil'
-                  ? 'var(--color-primary)'
-                  : 'var(--color-primary-soft)',
-              color:
-                activeModule === 'perfil' ? '#FFFFFF' : 'var(--color-primary)',
+                activeModule === 'perfil' ? 'var(--color-primary)' : 'var(--color-primary-soft)',
+              color: activeModule === 'perfil' ? '#FFFFFF' : 'var(--color-primary)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -293,10 +307,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               style={{
                 fontSize: '13px',
                 fontWeight: 600,
-                color:
-                  activeModule === 'perfil'
-                    ? 'var(--color-primary)'
-                    : 'var(--color-ink)',
+                color: activeModule === 'perfil' ? 'var(--color-primary)' : 'var(--color-ink)',
                 display: 'block',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',

@@ -97,7 +97,10 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         </>
       }
     >
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px', paddingTop: '8px' }}>
+      <form
+        onSubmit={handleSubmit}
+        style={{ display: 'flex', flexDirection: 'column', gap: '14px', paddingTop: '8px' }}
+      >
         <div
           style={{
             padding: '12px 14px',
@@ -108,7 +111,8 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             color: 'var(--color-primary)',
           }}
         >
-          Tu identificador <strong>{user?.staffId || 'M000001'}</strong> se mantendrá activo tras el cambio.
+          Tu identificador <strong>{user?.staffId || 'M000001'}</strong> se mantendrá activo tras el
+          cambio.
         </div>
 
         <Input

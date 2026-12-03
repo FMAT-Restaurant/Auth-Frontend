@@ -10,7 +10,9 @@ describe('authApi', () => {
   });
 
   it('formats error messages from various response shapes', () => {
-    expect(formatErrorMessage({ message: ['Error 1', 'Error 2'] }, 'Fallback')).toBe('Error 1. Error 2');
+    expect(formatErrorMessage({ message: ['Error 1', 'Error 2'] }, 'Fallback')).toBe(
+      'Error 1. Error 2',
+    );
     expect(formatErrorMessage({ message: 'Single error' }, 'Fallback')).toBe('Single error');
     expect(formatErrorMessage({ error: 'Alt error' }, 'Fallback')).toBe('Alt error');
     expect(formatErrorMessage(null, 'Fallback')).toBe('Fallback');
@@ -26,7 +28,9 @@ describe('authApi', () => {
   });
 
   it('respeta una URL explícita y le quita la barra final', () => {
-    expect(resolveApiBase('http://192.168.1.50:8000/api/v1/')).toBe('http://192.168.1.50:8000/api/v1');
+    expect(resolveApiBase('http://192.168.1.50:8000/api/v1/')).toBe(
+      'http://192.168.1.50:8000/api/v1',
+    );
     expect(resolveApiBase('/api/v1')).toBe('/api/v1');
   });
 
@@ -121,10 +125,14 @@ describe('authApi', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ message: 'Ya configurado' }), { status: 400 }),
     );
-    await expect(authApi.setupAdmin({ email: 'a@b.com', password: '123' })).rejects.toThrow('Ya configurado');
+    await expect(authApi.setupAdmin({ email: 'a@b.com', password: '123' })).rejects.toThrow(
+      'Ya configurado',
+    );
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      new Response(JSON.stringify({ accessToken: 'new-a', refreshToken: 'new-r' }), { status: 200 }),
+      new Response(JSON.stringify({ accessToken: 'new-a', refreshToken: 'new-r' }), {
+        status: 200,
+      }),
     );
     expect(await authApi.refreshSession('old-r')).toEqual({
       accessToken: 'new-a',
@@ -155,9 +163,12 @@ describe('authApi', () => {
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(new Response('', { status: 401 }))
       .mockResolvedValueOnce(
-        new Response(JSON.stringify({ accessToken: 'fresh-token', refreshToken: 'fresh-refresh' }), {
-          status: 200,
-        }),
+        new Response(
+          JSON.stringify({ accessToken: 'fresh-token', refreshToken: 'fresh-refresh' }),
+          {
+            status: 200,
+          },
+        ),
       )
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ accessToken: 'updated-after-pw' }), { status: 200 }),
@@ -289,25 +300,37 @@ describe('authApi', () => {
     expect(await authApi.resetStaffPassword('s2', 'tok')).toEqual({ temporaryPassword: 'NEW_TMP' });
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      new Response(JSON.stringify([{ code: 'MESERO', name: 'Mesero', permissions: ['orders:view'] }]), {
-        status: 200,
-      }),
+      new Response(
+        JSON.stringify([{ code: 'MESERO', name: 'Mesero', permissions: ['orders:view'] }]),
+        {
+          status: 200,
+        },
+      ),
     );
     expect(await authApi.getRoles('tok')).toHaveLength(1);
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      new Response(JSON.stringify([{ serviceKey: 'orders', serviceName: 'Orders', permissions: [] }]), {
-        status: 200,
-      }),
+      new Response(
+        JSON.stringify([{ serviceKey: 'orders', serviceName: 'Orders', permissions: [] }]),
+        {
+          status: 200,
+        },
+      ),
     );
     expect(await authApi.getPermissionsCatalog('tok')).toHaveLength(1);
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      new Response(JSON.stringify({ code: 'CAJERO', name: 'Cajero', permissions: ['billing:view'] }), {
-        status: 201,
-      }),
+      new Response(
+        JSON.stringify({ code: 'CAJERO', name: 'Cajero', permissions: ['billing:view'] }),
+        {
+          status: 201,
+        },
+      ),
     );
-    const newRole = await authApi.createRole({ name: 'Cajero', permissions: ['billing:view'] }, 'tok');
+    const newRole = await authApi.createRole(
+      { name: 'Cajero', permissions: ['billing:view'] },
+      'tok',
+    );
     expect(newRole.code).toBe('CAJERO');
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
@@ -327,7 +350,9 @@ describe('authApi', () => {
     );
 
     await expect(authApi.getMe('tok')).rejects.toThrow('Fallo de servidor');
-    await expect(authApi.updateProfile({ firstName: 'A', lastName: 'B' }, 'tok')).rejects.toThrow('Fallo de servidor');
+    await expect(authApi.updateProfile({ firstName: 'A', lastName: 'B' }, 'tok')).rejects.toThrow(
+      'Fallo de servidor',
+    );
     await expect(authApi.deleteAccount('tok')).rejects.toThrow('Fallo de servidor');
     await expect(authApi.getAllStaff('tok')).rejects.toThrow('Fallo de servidor');
     await expect(authApi.updateStaff('1', {}, 'tok')).rejects.toThrow('Fallo de servidor');
@@ -339,7 +364,9 @@ describe('authApi', () => {
     await expect(authApi.resetStaffPassword('1', 'tok')).rejects.toThrow('Fallo de servidor');
     await expect(authApi.getRoles('tok')).rejects.toThrow('Fallo de servidor');
     await expect(authApi.getPermissionsCatalog('tok')).rejects.toThrow('Fallo de servidor');
-    await expect(authApi.createRole({ name: 'R', permissions: [] }, 'tok')).rejects.toThrow('Fallo de servidor');
+    await expect(authApi.createRole({ name: 'R', permissions: [] }, 'tok')).rejects.toThrow(
+      'Fallo de servidor',
+    );
     await expect(authApi.deleteRole('R', 'tok')).rejects.toThrow('Fallo de servidor');
   });
 

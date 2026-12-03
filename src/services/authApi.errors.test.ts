@@ -18,13 +18,29 @@ const calls: Array<[string, () => Promise<unknown>, string]> = [
   ['getMe', () => authApi.getMe('t'), ''],
   ['deleteAccount', () => authApi.deleteAccount('t'), ''],
   ['getAllStaff', () => authApi.getAllStaff('t'), ''],
-  ['updateStaff', () => authApi.updateStaff('s1', { firstName: 'A' }, 't'), 'Error al actualizar colaborador'],
+  [
+    'updateStaff',
+    () => authApi.updateStaff('s1', { firstName: 'A' }, 't'),
+    'Error al actualizar colaborador',
+  ],
   ['deleteStaff', () => authApi.deleteStaff('s1', 't'), ''],
   ['updateStaffStatus', () => authApi.updateStaffStatus('s1', false, 't'), ''],
-  ['resetStaffPassword', () => authApi.resetStaffPassword('s1', 't'), 'Error al resetear contraseña'],
+  [
+    'resetStaffPassword',
+    () => authApi.resetStaffPassword('s1', 't'),
+    'Error al resetear contraseña',
+  ],
   ['getRoles', () => authApi.getRoles('t'), 'Error al consultar roles'],
-  ['getPermissionsCatalog', () => authApi.getPermissionsCatalog('t'), 'Error al consultar catálogo de permisos'],
-  ['createRole', () => authApi.createRole({ name: 'R', permissions: [] }, 't'), 'Error al crear rol'],
+  [
+    'getPermissionsCatalog',
+    () => authApi.getPermissionsCatalog('t'),
+    'Error al consultar catálogo de permisos',
+  ],
+  [
+    'createRole',
+    () => authApi.createRole({ name: 'R', permissions: [] }, 't'),
+    'Error al crear rol',
+  ],
   ['updateRole', () => authApi.updateRole('ROL_R', { name: 'R2' }, 't'), 'Error al actualizar rol'],
   ['deleteRole', () => authApi.deleteRole('ROL_R', 't'), 'Error al eliminar rol'],
 ];
@@ -52,8 +68,16 @@ describe('authApi: rutas de error', () => {
 
   it.each([
     ['getRoles', () => authApi.getRoles('t'), 'Error al consultar roles'],
-    ['getPermissionsCatalog', () => authApi.getPermissionsCatalog('t'), 'Error al consultar catálogo de permisos'],
-    ['createRole', () => authApi.createRole({ name: 'R', permissions: [] }, 't'), 'Error al crear rol'],
+    [
+      'getPermissionsCatalog',
+      () => authApi.getPermissionsCatalog('t'),
+      'Error al consultar catálogo de permisos',
+    ],
+    [
+      'createRole',
+      () => authApi.createRole({ name: 'R', permissions: [] }, 't'),
+      'Error al crear rol',
+    ],
     ['deleteRole', () => authApi.deleteRole('ROL_R', 't'), 'Error al eliminar rol'],
   ] as Array<[string, () => Promise<unknown>, string]>)(
     '%s tolera una respuesta de error que no es JSON',
@@ -75,8 +99,14 @@ describe('authApi: rutas de error', () => {
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(json({ code: 'ROL_A B', name: 'A' }))
       .mockResolvedValueOnce(json({ message: 'ok', code: 'ROL_A B' }));
-    await expect(authApi.updateRole('ROL_A B', { name: 'A' }, 't')).resolves.toEqual({ code: 'ROL_A B', name: 'A' });
-    await expect(authApi.deleteRole('ROL_A B', 't')).resolves.toEqual({ message: 'ok', code: 'ROL_A B' });
+    await expect(authApi.updateRole('ROL_A B', { name: 'A' }, 't')).resolves.toEqual({
+      code: 'ROL_A B',
+      name: 'A',
+    });
+    await expect(authApi.deleteRole('ROL_A B', 't')).resolves.toEqual({
+      message: 'ok',
+      code: 'ROL_A B',
+    });
     expect(String(fetchSpy.mock.calls[0][0])).toContain('/roles/ROL_A%20B');
   });
 });
@@ -139,7 +169,9 @@ describe('authApi: renovación de sesión ante 401', () => {
 
     await Promise.all([authApi.getRoles(), authApi.getPermissionsCatalog()]);
 
-    const refreshCalls = fetchSpy.mock.calls.filter(([url]) => String(url).endsWith('/auth/refresh'));
+    const refreshCalls = fetchSpy.mock.calls.filter(([url]) =>
+      String(url).endsWith('/auth/refresh'),
+    );
     expect(refreshCalls).toHaveLength(1);
   });
 });
@@ -155,7 +187,13 @@ describe('authApi.restoreSession (#6: recuperar la sesión al recargar)', () => 
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(json({ accessToken: 'restored-token' }))
       .mockResolvedValueOnce(
-        json({ id: 'u9', userType: 'ADMIN', email: 'admin@fmat.com', roles: ['ADMINISTRADOR'], permissions: ['*'] }),
+        json({
+          id: 'u9',
+          userType: 'ADMIN',
+          email: 'admin@fmat.com',
+          roles: ['ADMINISTRADOR'],
+          permissions: ['*'],
+        }),
       );
 
     const restored = await authApi.restoreSession();
@@ -195,13 +233,17 @@ describe('authApi.restoreSession: una sola restauración a la vez', () => {
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(json({ accessToken: 'once' }))
-      .mockResolvedValueOnce(json({ id: 'u1', userType: 'ADMIN', roles: ['ADMINISTRADOR'], permissions: ['*'] }));
+      .mockResolvedValueOnce(
+        json({ id: 'u1', userType: 'ADMIN', roles: ['ADMINISTRADOR'], permissions: ['*'] }),
+      );
 
     const [a, b] = await Promise.all([authApi.restoreSession(), authApi.restoreSession()]);
 
     expect(a).toBe(b);
     expect(a?.accessToken).toBe('once');
-    const refreshCalls = fetchSpy.mock.calls.filter(([url]) => String(url).endsWith('/auth/refresh'));
+    const refreshCalls = fetchSpy.mock.calls.filter(([url]) =>
+      String(url).endsWith('/auth/refresh'),
+    );
     expect(refreshCalls).toHaveLength(1);
   });
 });

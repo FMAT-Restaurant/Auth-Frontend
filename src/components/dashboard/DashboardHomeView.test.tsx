@@ -23,7 +23,9 @@ describe('DashboardHomeView (UI-LAYOUT-006)', () => {
 
   it('muestra un resumen con los módulos disponibles', () => {
     render(<DashboardHomeView currentUser={baseUser} onNavigate={vi.fn()} />);
-    expect(screen.getByTestId('dashboard-summary')).toHaveTextContent('Tienes 2 módulos disponibles.');
+    expect(screen.getByTestId('dashboard-summary')).toHaveTextContent(
+      'Tienes 2 módulos disponibles.',
+    );
   });
 
   it('avisa si el usuario no tiene módulos', () => {

@@ -42,7 +42,7 @@ test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
     await expect(page.getByLabel(/Nombre/i)).toBeVisible();
     await expect(page.getByLabel(/Apellido/i)).toBeVisible();
 
-    const uncaught = monitor.errors.filter(e => e.type === 'uncaught-exception');
+    const uncaught = monitor.errors.filter((e) => e.type === 'uncaught-exception');
     expect(uncaught).toHaveLength(0);
   });
 
@@ -57,18 +57,24 @@ test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
 
     if (await darkThemeCard.isVisible()) {
       await darkThemeCard.click();
-      const themeVal = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+      const themeVal = await page.evaluate(() =>
+        document.documentElement.getAttribute('data-theme'),
+      );
       expect(themeVal).toBe('dark');
     }
 
     if (await lightThemeCard.isVisible()) {
       await lightThemeCard.click();
-      const themeVal = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+      const themeVal = await page.evaluate(() =>
+        document.documentElement.getAttribute('data-theme'),
+      );
       expect(themeVal).toBe('light');
     }
   });
 
-  test('Zona de peligro: Apertura y protección del modal de eliminación de cuenta', async ({ page }) => {
+  test('Zona de peligro: Apertura y protección del modal de eliminación de cuenta', async ({
+    page,
+  }) => {
     await page.goto('/');
     const profileBtn = page.locator('button[title="Ver perfil y configuración"]');
     await profileBtn.click();
@@ -79,7 +85,9 @@ test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
     await deleteBtn.click();
 
     // Debe abrirse modal de confirmación
-    await expect(page.getByRole('heading', { name: /¿Eliminar cuenta de usuario definitivamente\?/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /¿Eliminar cuenta de usuario definitivamente\?/i }),
+    ).toBeVisible();
 
     // El botón Confirmar y eliminar debe estar deshabilitado al inicio
     const confirmBtn = page.getByRole('button', { name: /Confirmar y eliminar/i });
@@ -88,6 +96,8 @@ test.describe('04 - Auditoría UI: Perfil y Configuración', () => {
     // Cancelar modal
     const cancelBtn = page.getByRole('button', { name: /Cancelar/i });
     await cancelBtn.click();
-    await expect(page.getByRole('heading', { name: /¿Eliminar cuenta de usuario definitivamente\?/i })).not.toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /¿Eliminar cuenta de usuario definitivamente\?/i }),
+    ).not.toBeVisible();
   });
 });

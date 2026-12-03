@@ -72,7 +72,8 @@ export function sanitizeSession(session: unknown): AuthSession | null {
   if (!accessToken || !rawUser || typeof rawUser !== 'object') return null;
 
   const id = cleanText(rawUser.id);
-  const userType = rawUser.userType === 'ADMIN' || rawUser.userType === 'STAFF' ? rawUser.userType : undefined;
+  const userType =
+    rawUser.userType === 'ADMIN' || rawUser.userType === 'STAFF' ? rawUser.userType : undefined;
   const permissions = cleanList(rawUser.permissions);
   if (!id || !userType || !permissions) return null;
 

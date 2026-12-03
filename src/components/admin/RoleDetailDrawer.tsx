@@ -238,8 +238,8 @@ export const RoleDetailDrawer: React.FC<RoleDetailDrawerProps> = ({
             }}
           >
             <span>
-              Permisos incluidos (
-              {isWildcardRole ? 'Acceso Total (*)' : selectedPermissions.length})
+              Permisos incluidos ({isWildcardRole ? 'Acceso Total (*)' : selectedPermissions.length}
+              )
             </span>
             {!isWildcardRole && (
               <span style={{ fontSize: '11px', fontWeight: 400, color: 'var(--color-muted)' }}>
@@ -264,7 +264,10 @@ export const RoleDetailDrawer: React.FC<RoleDetailDrawerProps> = ({
               }}
             >
               <ShieldIcon size={16} />
-              <span>Control Total del Sistema (*) — Este rol posee acceso irrestricto a todos los microservicios.</span>
+              <span>
+                Control Total del Sistema (*) — Este rol posee acceso irrestricto a todos los
+                microservicios.
+              </span>
             </div>
           ) : selectedPermissions.length === 0 ? (
             <div

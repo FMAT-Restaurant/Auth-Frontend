@@ -50,7 +50,11 @@ const mockCatalog = [
     serviceKey: 'menu',
     serviceName: 'Menú y Carta',
     permissions: [
-      { code: 'menu:dishes:manage', label: 'Modificar platillos', description: 'Crear y editar platillos' },
+      {
+        code: 'menu:dishes:manage',
+        label: 'Modificar platillos',
+        description: 'Crear y editar platillos',
+      },
     ],
   },
 ];

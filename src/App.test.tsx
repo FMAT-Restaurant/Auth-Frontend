@@ -47,18 +47,18 @@ describe('App Component', () => {
 
   it('toggles theme on login screen and renders authenticated modules and logout', () => {
     authStorage.saveSession({
-        accessToken: 'tok-admin',
-        user: {
-          id: '1',
-          userType: 'ADMIN',
-          staffId: 'ADMIN',
-          email: 'admin@fmat.com',
-          displayName: 'Admin FMAT',
-          roleLabel: 'Administrador',
-          roles: ['ADMINISTRADOR'],
-          permissions: ['*'],
-        },
-      });
+      accessToken: 'tok-admin',
+      user: {
+        id: '1',
+        userType: 'ADMIN',
+        staffId: 'ADMIN',
+        email: 'admin@fmat.com',
+        displayName: 'Admin FMAT',
+        roleLabel: 'Administrador',
+        roles: ['ADMINISTRADOR'],
+        permissions: ['*'],
+      },
+    });
 
     render(<App />);
     expect(screen.getByText('Bienvenido, Admin FMAT')).toBeInTheDocument();

@@ -18,7 +18,9 @@ test.describe('05 - Auditoría UI: Responsividad y Accesibilidad (A11y)', () => 
     await expect(page.getByRole('button', { name: /Iniciar Sesión|Ingresar/i })).toBeVisible();
   });
 
-  test('Responsividad en Viewport Móvil (375x667): Layout autenticado y Menú Hamburguesa', async ({ page }) => {
+  test('Responsividad en Viewport Móvil (375x667): Layout autenticado y Menú Hamburguesa', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await injectAdminSession(page);
     await page.goto('/');
@@ -41,7 +43,9 @@ test.describe('05 - Auditoría UI: Responsividad y Accesibilidad (A11y)', () => 
     expect(hasHorizontalOverflow).toBe(false);
   });
 
-  test('Accesibilidad básica: Etiquetas en inputs y nombres accesibles en botones', async ({ page }) => {
+  test('Accesibilidad básica: Etiquetas en inputs y nombres accesibles en botones', async ({
+    page,
+  }) => {
     await page.goto('/');
 
     // 1. Verificar inputs de la pantalla de login
@@ -60,10 +64,7 @@ test.describe('05 - Auditoría UI: Responsividad y Accesibilidad (A11y)', () => 
         if (count > 0) hasAssociatedLabel = true;
       }
 
-      expect(
-        hasAssociatedLabel,
-        `El input no cuenta con un label accesible asociado`
-      ).toBe(true);
+      expect(hasAssociatedLabel, `El input no cuenta con un label accesible asociado`).toBe(true);
     }
 
     // 2. Botones de iconos deben tener nombre accesible (aria-label o título o texto)
@@ -74,10 +75,7 @@ test.describe('05 - Auditoría UI: Responsividad y Accesibilidad (A11y)', () => 
       const title = await button.getAttribute('title');
       const hasAccessibleName = Boolean(text.trim() || ariaLabel || title);
 
-      expect(
-        hasAccessibleName,
-        `Se encontró un botón sin nombre accesible`
-      ).toBe(true);
+      expect(hasAccessibleName, `Se encontró un botón sin nombre accesible`).toBe(true);
     }
   });
 

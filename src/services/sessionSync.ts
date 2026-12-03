@@ -14,9 +14,7 @@ const CHANNEL_NAME = 'fmat-auth-session';
 export const SESSION_REQUEST_TIMEOUT_MS = 200;
 
 type SyncMessage =
-  | { type: 'request' }
-  | { type: 'session'; session: AuthSession }
-  | { type: 'logout' };
+  { type: 'request' } | { type: 'session'; session: AuthSession } | { type: 'logout' };
 
 let channel: BroadcastChannel | null = null;
 let applyingRemote = false;

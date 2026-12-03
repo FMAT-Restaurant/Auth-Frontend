@@ -4,7 +4,14 @@ import { Button, Input, Card, Tabs, Modal, Drawer } from './index';
 
 describe('UI Components', () => {
   it('renders Button variants, sizes, hover states, and loading state', () => {
-    const variants = ['primary', 'secondary', 'outline', 'tertiary', 'destructive', 'danger'] as const;
+    const variants = [
+      'primary',
+      'secondary',
+      'outline',
+      'tertiary',
+      'destructive',
+      'danger',
+    ] as const;
     variants.forEach((variant) => {
       const { unmount } = render(
         <Button variant={variant} size="sm" leftIcon={<span>L</span>} rightIcon={<span>R</span>}>

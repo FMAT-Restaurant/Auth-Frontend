@@ -32,7 +32,10 @@ export const Input: React.FC<InputProps> = ({
   const hasError = Boolean(error);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', width: '100%' }} className={className}>
+    <div
+      style={{ display: 'flex', flexDirection: 'column', gap: '6px', width: '100%' }}
+      className={className}
+    >
       {label && (
         <label
           htmlFor={inputId}
@@ -59,7 +62,11 @@ export const Input: React.FC<InputProps> = ({
           backgroundColor: disabled ? 'var(--color-surface-elevated)' : 'var(--color-surface)',
           borderRadius: 'var(--radius-control)',
           border: `1px solid ${hasError ? 'var(--color-error)' : isFocused ? 'var(--color-primary)' : 'var(--color-border)'}`,
-          boxShadow: isFocused ? (hasError ? '0 0 0 1px var(--color-error)' : '0 0 0 1px var(--color-primary)') : 'none',
+          boxShadow: isFocused
+            ? hasError
+              ? '0 0 0 1px var(--color-error)'
+              : '0 0 0 1px var(--color-primary)'
+            : 'none',
           transition: 'all 0.15s ease-in-out',
         }}
       >
@@ -123,7 +130,9 @@ export const Input: React.FC<InputProps> = ({
         )}
 
         {!isPasswordToggleable && rightAction && (
-          <div style={{ position: 'absolute', right: '10px', display: 'flex', alignItems: 'center' }}>
+          <div
+            style={{ position: 'absolute', right: '10px', display: 'flex', alignItems: 'center' }}
+          >
             {rightAction}
           </div>
         )}

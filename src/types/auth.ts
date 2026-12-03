@@ -56,7 +56,6 @@ export interface PermissionGroup {
   }[];
 }
 
-
 export interface FederatedModuleProps {
   token?: string;
   currentUser?: User;

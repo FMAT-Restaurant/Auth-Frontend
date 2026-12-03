@@ -26,9 +26,7 @@ export const PermissionsCatalogPicker: React.FC<PermissionsCatalogPickerProps> =
 
   const filteredGroups = useMemo(() => {
     const baseGroups =
-      activeService === 'all'
-        ? catalog
-        : catalog.filter((g) => g.serviceKey === activeService);
+      activeService === 'all' ? catalog : catalog.filter((g) => g.serviceKey === activeService);
 
     if (!normalizedQuery) return baseGroups;
 
@@ -94,10 +92,8 @@ export const PermissionsCatalogPicker: React.FC<PermissionsCatalogPickerProps> =
             cursor: 'pointer',
             fontSize: '12px',
             fontWeight: activeService === 'all' ? 700 : 500,
-            backgroundColor:
-              activeService === 'all' ? 'rgba(234, 88, 12, 0.12)' : 'transparent',
-            color:
-              activeService === 'all' ? 'var(--color-primary)' : 'var(--color-ink)',
+            backgroundColor: activeService === 'all' ? 'rgba(234, 88, 12, 0.12)' : 'transparent',
+            color: activeService === 'all' ? 'var(--color-primary)' : 'var(--color-ink)',
           }}
         >
           <span>Todos</span>
@@ -105,8 +101,7 @@ export const PermissionsCatalogPicker: React.FC<PermissionsCatalogPickerProps> =
             style={{
               fontSize: '11px',
               fontWeight: 600,
-              color:
-                activeService === 'all' ? 'var(--color-primary)' : 'var(--color-muted)',
+              color: activeService === 'all' ? 'var(--color-primary)' : 'var(--color-muted)',
             }}
           >
             {selectedPermissions.length}/{totalCatalogCount}
@@ -193,8 +188,7 @@ export const PermissionsCatalogPicker: React.FC<PermissionsCatalogPickerProps> =
             filteredGroups.map((group) => {
               const groupCodes = group.permissions.map((p) => p.code);
               const allSelected =
-                groupCodes.length > 0 &&
-                groupCodes.every((c) => selectedPermissions.includes(c));
+                groupCodes.length > 0 && groupCodes.every((c) => selectedPermissions.includes(c));
 
               return (
                 <div
@@ -264,9 +258,7 @@ export const PermissionsCatalogPicker: React.FC<PermissionsCatalogPickerProps> =
                             alignItems: 'start',
                             padding: '6px 8px',
                             borderRadius: 'var(--radius-sm)',
-                            backgroundColor: isChecked
-                              ? 'rgba(234, 88, 12, 0.06)'
-                              : 'transparent',
+                            backgroundColor: isChecked ? 'rgba(234, 88, 12, 0.06)' : 'transparent',
                             cursor: disabled ? 'not-allowed' : 'pointer',
                             opacity: disabled ? 0.65 : 1,
                           }}
