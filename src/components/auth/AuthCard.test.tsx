@@ -51,16 +51,16 @@ describe('AuthCard Component - Error Presentation & Setup Status UX', () => {
 
       // Verify the alert is rendered before the submit button in DOM order
       const alert = screen.getByRole('alert');
-      expect(alert.compareDocumentPosition(submitBtn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        alert.compareDocumentPosition(submitBtn) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
 
       // Verify input container does not contain the error text as an input child
       expect(passwordInput.parentElement).not.toHaveTextContent('Credenciales inválidas');
     });
 
     it('clears error banner when user modifies input fields', async () => {
-      vi.mocked(authApi.login).mockRejectedValueOnce(
-        new Error('Credenciales inválidas'),
-      );
+      vi.mocked(authApi.login).mockRejectedValueOnce(new Error('Credenciales inválidas'));
 
       const { container } = render(
         <AuthCard
@@ -139,7 +139,9 @@ describe('AuthCard Component - Error Presentation & Setup Status UX', () => {
 
       await waitFor(() => {
         expect(authApi.requestPasswordReset).toHaveBeenCalledWith('M000101');
-        const banners = screen.getAllByText(/Solicitud de cambio de contraseña enviada exitosamente/i);
+        const banners = screen.getAllByText(
+          /Solicitud de cambio de contraseña enviada exitosamente/i,
+        );
         expect(banners.length).toBeGreaterThan(0);
       });
     });
@@ -153,7 +155,9 @@ describe('AuthCard Component - Error Presentation & Setup Status UX', () => {
       );
 
       fireEvent.change(screen.getByLabelText(/Staff ID/i), { target: { value: 'admin@fmat.com' } });
-      fireEvent.change(screen.getByLabelText(/Contraseña/i), { target: { value: 'AdminPassword123!' } });
+      fireEvent.change(screen.getByLabelText(/Contraseña/i), {
+        target: { value: 'AdminPassword123!' },
+      });
       fireEvent.submit(container.querySelector('form')!);
 
       await waitFor(() => {
@@ -183,11 +187,15 @@ describe('AuthCard Component - Error Presentation & Setup Status UX', () => {
       });
 
       // Form inputs should NOT be visible
-      expect(screen.queryByLabelText(/Correo electrónico del Administrador/i)).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText(/Correo electrónico del Administrador/i),
+      ).not.toBeInTheDocument();
 
       // Solutions should be present
       expect(screen.getByText('¿Ya eres el Administrador?')).toBeInTheDocument();
-      expect(screen.getByText(/¿Olvidaste tu acceso o necesitas reconfigurar el sistema\?/i)).toBeInTheDocument();
+      expect(
+        screen.getByText(/¿Olvidaste tu acceso o necesitas reconfigurar el sistema\?/i),
+      ).toBeInTheDocument();
       expect(screen.getByText(/¿Eres Personal Operativo \(Staff\)\?/i)).toBeInTheDocument();
 
       // Clicking "Ir a Iniciar Sesión" switches to login tab
@@ -258,7 +266,9 @@ describe('AuthCard Component - Error Presentation & Setup Status UX', () => {
       });
 
       const alert = screen.getByRole('alert');
-      expect(alert.compareDocumentPosition(submitBtn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        alert.compareDocumentPosition(submitBtn) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
     });
 
     it('displays password mismatch error above submit button', async () => {
@@ -292,7 +302,56 @@ describe('AuthCard Component - Error Presentation & Setup Status UX', () => {
 
       const alert = screen.getByRole('alert');
       expect(alert).toHaveTextContent('Las contraseñas no coinciden');
-      expect(alert.compareDocumentPosition(submitBtn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        alert.compareDocumentPosition(submitBtn) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+  });
+
+  describe('Navegación entre login y registro', () => {
+    it('subraya los enlaces al pasar el cursor y regresa al login desde el registro', async () => {
+      render(
+        <AuthCard
+          onLoginSuccess={mockOnLoginSuccess}
+          onRequirePasswordChange={mockOnRequirePasswordChange}
+        />,
+      );
+
+      const setupLink = screen.getByRole('button', { name: /Registrar al administrador/i });
+      fireEvent.mouseEnter(setupLink);
+      expect(setupLink.style.textDecoration).toBe('underline');
+      fireEvent.mouseLeave(setupLink);
+      expect(setupLink.style.textDecoration).toBe('none');
+
+      fireEvent.click(setupLink);
+      expect(await screen.findByText('Configuración Inicial de Administrador')).toBeInTheDocument();
+      expect(authApi.getSetupStatus).toHaveBeenCalledTimes(2);
+
+      const backLink = screen.getByRole('button', { name: /← Iniciar Sesión/i });
+      fireEvent.mouseEnter(backLink);
+      expect(backLink.style.textDecoration).toBe('underline');
+      fireEvent.mouseLeave(backLink);
+      expect(backLink.style.textDecoration).toBe('none');
+      fireEvent.click(backLink);
+
+      expect(screen.getByLabelText(/Staff ID/i)).toBeInTheDocument();
+    });
+
+    it('si falla la consulta del estado, permite registrar al administrador', async () => {
+      vi.mocked(authApi.getSetupStatus).mockRejectedValue(new Error('red'));
+
+      render(
+        <AuthCard
+          onLoginSuccess={mockOnLoginSuccess}
+          onRequirePasswordChange={mockOnRequirePasswordChange}
+        />,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: /Registrar al administrador/i }));
+
+      expect(
+        await screen.findByRole('button', { name: /Registrar Administrador/i }),
+      ).toBeInTheDocument();
     });
   });
 });

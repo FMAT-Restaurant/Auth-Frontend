@@ -32,8 +32,7 @@ export default defineConfig(({ mode }) => {
 
   for (const m of MODULE_CONFIGS) {
     const target =
-      env[`VITE_REMOTE_${m.id.toUpperCase()}_TARGET`] ||
-      `http://localhost:${m.defaultPort}`;
+      env[`VITE_REMOTE_${m.id.toUpperCase()}_TARGET`] || `http://localhost:${m.defaultPort}`;
     const customUrl = env[`VITE_REMOTE_${m.id.toUpperCase()}_URL`];
 
     remotes[m.name] = customUrl || `/remote/${m.id}/assets/remoteEntry.js`;
@@ -131,6 +130,11 @@ export default defineConfig(({ mode }) => {
         provider: 'v8',
         reporter: ['text', 'lcov', 'html'],
         reportsDirectory: './coverage',
+        // Mínimo exigido por QA (H-AUTH-B03): npm run test:cov falla por debajo.
+        thresholds: {
+          statements: 85,
+          lines: 85,
+        },
         include: ['src/**/*.{ts,tsx}'],
         exclude: [
           'src/main.tsx',
