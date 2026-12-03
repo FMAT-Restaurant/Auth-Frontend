@@ -83,7 +83,9 @@ describe('StaffDetailDrawer', () => {
       screen.getByText('El nombre, apellidos y al menos un rol son requeridos'),
     ).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText(/Nombre\(s\)/i), { target: { value: 'Carlos Alberto' } });
+    fireEvent.change(screen.getByLabelText(/Nombre\(s\)/i), {
+      target: { value: 'Carlos Alberto' },
+    });
     fireEvent.click(screen.getByText('Guardar cambios'));
 
     await waitFor(() => {
@@ -110,7 +112,9 @@ describe('StaffDetailDrawer', () => {
       />,
     );
 
-    expect(screen.getByText('🔒 El colaborador no ha solicitado restablecer su contraseña.')).toBeInTheDocument();
+    expect(
+      screen.getByText('🔒 El colaborador no ha solicitado restablecer su contraseña.'),
+    ).toBeInTheDocument();
     const resetBtn = screen.getByText('Restablecer nueva contraseña temporal').closest('button');
     expect(resetBtn).toBeDisabled();
 
@@ -127,7 +131,9 @@ describe('StaffDetailDrawer', () => {
       />,
     );
 
-    expect(screen.getByText('🔔 Este colaborador solicitó el restablecimiento de su contraseña.')).toBeInTheDocument();
+    expect(
+      screen.getByText('🔔 Este colaborador solicitó el restablecimiento de su contraseña.'),
+    ).toBeInTheDocument();
     expect(resetBtn).not.toBeDisabled();
   });
 

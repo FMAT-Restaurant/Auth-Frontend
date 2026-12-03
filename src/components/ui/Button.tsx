@@ -1,7 +1,8 @@
 import React from 'react';
 import { LoaderIcon } from './Icons';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'destructive' | 'outline' | 'danger';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'tertiary' | 'destructive' | 'outline' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -55,7 +56,10 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   // Colores por variante
-  const variantStyles: Record<ButtonVariant, { normal: React.CSSProperties; hover?: React.CSSProperties }> = {
+  const variantStyles: Record<
+    ButtonVariant,
+    { normal: React.CSSProperties; hover?: React.CSSProperties }
+  > = {
     primary: {
       normal: {
         backgroundColor: 'var(--color-primary)',
@@ -111,18 +115,24 @@ export const Button: React.FC<ButtonProps> = ({
       }}
       onMouseEnter={(e) => {
         if (!isDisabled) {
-          if (variant === 'primary') e.currentTarget.style.backgroundColor = 'var(--color-primary-hover)';
-          if (variant === 'secondary' || variant === 'outline') e.currentTarget.style.backgroundColor = 'var(--color-canvas)';
-          if (variant === 'tertiary') e.currentTarget.style.backgroundColor = 'var(--color-primary-soft)';
-          if (variant === 'destructive' || variant === 'danger') e.currentTarget.style.backgroundColor = '#B91C1C';
+          if (variant === 'primary')
+            e.currentTarget.style.backgroundColor = 'var(--color-primary-hover)';
+          if (variant === 'secondary' || variant === 'outline')
+            e.currentTarget.style.backgroundColor = 'var(--color-canvas)';
+          if (variant === 'tertiary')
+            e.currentTarget.style.backgroundColor = 'var(--color-primary-soft)';
+          if (variant === 'destructive' || variant === 'danger')
+            e.currentTarget.style.backgroundColor = '#B91C1C';
         }
       }}
       onMouseLeave={(e) => {
         if (!isDisabled) {
           if (variant === 'primary') e.currentTarget.style.backgroundColor = 'var(--color-primary)';
-          if (variant === 'secondary' || variant === 'outline') e.currentTarget.style.backgroundColor = 'var(--color-surface)';
+          if (variant === 'secondary' || variant === 'outline')
+            e.currentTarget.style.backgroundColor = 'var(--color-surface)';
           if (variant === 'tertiary') e.currentTarget.style.backgroundColor = 'transparent';
-          if (variant === 'destructive' || variant === 'danger') e.currentTarget.style.backgroundColor = 'var(--color-error)';
+          if (variant === 'destructive' || variant === 'danger')
+            e.currentTarget.style.backgroundColor = 'var(--color-error)';
         }
       }}
       {...props}
@@ -134,9 +144,15 @@ export const Button: React.FC<ButtonProps> = ({
         </>
       ) : (
         <>
-          {leftIcon && <span style={{ display: 'inline-flex', alignItems: 'center' }}>{leftIcon}</span>}
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>{children}</span>
-          {rightIcon && <span style={{ display: 'inline-flex', alignItems: 'center' }}>{rightIcon}</span>}
+          {leftIcon && (
+            <span style={{ display: 'inline-flex', alignItems: 'center' }}>{leftIcon}</span>
+          )}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            {children}
+          </span>
+          {rightIcon && (
+            <span style={{ display: 'inline-flex', alignItems: 'center' }}>{rightIcon}</span>
+          )}
         </>
       )}
     </button>

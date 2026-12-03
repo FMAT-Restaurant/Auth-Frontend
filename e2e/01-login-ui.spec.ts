@@ -15,10 +15,12 @@ test.describe('01 - Auditoría UI: Pantalla de Login y Autenticación', () => {
     await expect(page.getByRole('button', { name: /Gerente \/ Admin/i })).toBeVisible();
 
     // Verificar botón de submit
-    await expect(page.getByRole('button', { name: /Iniciar Sesión|Ingresar|Acceder/i })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Iniciar Sesión|Ingresar|Acceder/i }),
+    ).toBeVisible();
 
     // Verificar que no ocurrieron excepciones JS fatales
-    const fatalErrors = monitor.errors.filter(e => e.type === 'uncaught-exception');
+    const fatalErrors = monitor.errors.filter((e) => e.type === 'uncaught-exception');
     expect(fatalErrors).toHaveLength(0);
   });
 
@@ -30,11 +32,15 @@ test.describe('01 - Auditoría UI: Pantalla de Login y Autenticación', () => {
     await expect(themeBtn).toBeVisible();
 
     // Estado inicial de data-theme
-    const initialTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    const initialTheme = await page.evaluate(() =>
+      document.documentElement.getAttribute('data-theme'),
+    );
 
     // Clic para alternar tema
     await themeBtn.click();
-    const toggledTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    const toggledTheme = await page.evaluate(() =>
+      document.documentElement.getAttribute('data-theme'),
+    );
     expect(toggledTheme).not.toBe(initialTheme);
 
     const storedTheme = await page.evaluate(() => localStorage.getItem('fmat_theme'));
@@ -42,11 +48,15 @@ test.describe('01 - Auditoría UI: Pantalla de Login y Autenticación', () => {
 
     // Recargar para comprobar persistencia
     await page.reload();
-    const persistedTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    const persistedTheme = await page.evaluate(() =>
+      document.documentElement.getAttribute('data-theme'),
+    );
     expect(persistedTheme).toBe(toggledTheme);
   });
 
-  test('Alternancia entre pestañas Personal y Gerente y detección inteligente de formato', async ({ page }) => {
+  test('Alternancia entre pestañas Personal y Gerente y detección inteligente de formato', async ({
+    page,
+  }) => {
     await page.goto('/');
 
     // Por defecto debe estar activa la pestaña Personal
@@ -92,7 +102,10 @@ test.describe('01 - Auditoría UI: Pantalla de Login y Autenticación', () => {
 
     // Al volver a hacer click, regresa a 'password'
     await togglePassBtn.click();
-    await expect(page.locator('input[value="ClaveSecreta123!"]')).toHaveAttribute('type', 'password');
+    await expect(page.locator('input[value="ClaveSecreta123!"]')).toHaveAttribute(
+      'type',
+      'password',
+    );
   });
 
   test('Validación de campos vacíos y credenciales erróneas', async ({ page }) => {
@@ -109,7 +122,11 @@ test.describe('01 - Auditoría UI: Pantalla de Login y Autenticación', () => {
     await submitBtn.click();
 
     // Debe mostrar banner o alerta de error
-    const errorAlert = page.locator('[role="alert"], .fmat-alert, div:has-text("Error"), div:has-text("inválido"), div:has-text("problemas")').first();
+    const errorAlert = page
+      .locator(
+        '[role="alert"], .fmat-alert, div:has-text("Error"), div:has-text("inválido"), div:has-text("problemas")',
+      )
+      .first();
     await expect(errorAlert).toBeVisible({ timeout: 7000 });
   });
 
@@ -128,6 +145,8 @@ test.describe('01 - Auditoría UI: Pantalla de Login y Autenticación', () => {
     // Probar cancelar y cerrar modal
     const cancelBtn = page.getByRole('button', { name: /Cancelar/i });
     await cancelBtn.click();
-    await expect(page.getByRole('heading', { name: /¿Olvidaste tu contraseña\?/i })).not.toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /¿Olvidaste tu contraseña\?/i }),
+    ).not.toBeVisible();
   });
 });

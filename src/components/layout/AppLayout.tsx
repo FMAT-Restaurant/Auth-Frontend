@@ -21,7 +21,14 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--color-canvas)', position: 'relative' }}>
+    <div
+      style={{
+        display: 'flex',
+        minHeight: '100vh',
+        backgroundColor: 'var(--color-canvas)',
+        position: 'relative',
+      }}
+    >
       {/* Mobile Topbar (visible en pantallas < 1024px) */}
       <header className="fmat-mobile-topbar">
         <button
@@ -60,7 +67,14 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
           >
             F
           </div>
-          <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--color-ink)', letterSpacing: '-0.02em' }}>
+          <span
+            style={{
+              fontSize: '15px',
+              fontWeight: 800,
+              color: 'var(--color-ink)',
+              letterSpacing: '-0.02em',
+            }}
+          >
             FMAT-RESTAURANT
           </span>
         </div>
@@ -114,7 +128,9 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
       />
 
       {/* Área principal de contenido responsiva */}
-      <main className={`fmat-layout-main ${['sala', 'menu', 'inventario', 'ordenes', 'caja'].includes(activeModule) ? 'fmat-layout-main--flush' : ''}`}>
+      <main
+        className={`fmat-layout-main ${['sala', 'menu', 'inventario', 'ordenes', 'caja'].includes(activeModule) ? 'fmat-layout-main--flush' : ''}`}
+      >
         {children}
       </main>
     </div>

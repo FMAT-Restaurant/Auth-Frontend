@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Button, Input, UserIcon, MailIcon, LockIcon, AlertCircleIcon, Modal, CheckIcon } from '../ui';
+import {
+  Button,
+  Input,
+  UserIcon,
+  MailIcon,
+  LockIcon,
+  AlertCircleIcon,
+  Modal,
+  CheckIcon,
+} from '../ui';
 import { authApi } from '../../services/authApi';
 import type { User, AuthSession } from '../../types/auth';
 
@@ -8,10 +17,7 @@ interface LoginFormProps {
   onRequirePasswordChange: (tempUser: User, token?: string, currentPassword?: string) => void;
 }
 
-export const LoginForm: React.FC<LoginFormProps> = ({
-  onSuccess,
-  onRequirePasswordChange,
-}) => {
+export const LoginForm: React.FC<LoginFormProps> = ({ onSuccess, onRequirePasswordChange }) => {
   const [isStaff, setIsStaff] = useState(true);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -104,148 +110,151 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
   return (
     <>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      {/* Selector de Modo: Personal vs Gerente */}
-      <div
-        style={{
-          display: 'flex',
-          backgroundColor: 'var(--color-surface-elevated)',
-          padding: '4px',
-          borderRadius: 'var(--radius-control)',
-          gap: '4px',
-          border: '1px solid var(--color-border)',
-        }}
+      <form
+        onSubmit={handleSubmit}
+        style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
       >
-        <button
-          type="button"
-          onClick={() => {
-            setIsStaff(true);
-            setError(null);
-          }}
+        {/* Selector de Modo: Personal vs Gerente */}
+        <div
           style={{
-            flex: 1,
-            padding: '8px 12px',
-            fontSize: '13px',
-            fontWeight: isStaff ? 600 : 500,
-            color: isStaff ? 'var(--color-ink)' : 'var(--color-muted)',
-            backgroundColor: isStaff ? 'var(--color-surface)' : 'transparent',
-            border: isStaff ? '1px solid var(--color-border)' : '1px solid transparent',
-            borderRadius: 'var(--radius-sm)',
-            cursor: 'pointer',
-            boxShadow: isStaff ? 'var(--shadow-card)' : 'none',
-            transition: 'all 0.15s ease-in-out',
+            display: 'flex',
+            backgroundColor: 'var(--color-surface-elevated)',
+            padding: '4px',
+            borderRadius: 'var(--radius-control)',
+            gap: '4px',
+            border: '1px solid var(--color-border)',
           }}
         >
-          Personal (Staff ID)
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            setIsStaff(false);
-            setError(null);
-          }}
-          style={{
-            flex: 1,
-            padding: '8px 12px',
-            fontSize: '13px',
-            fontWeight: !isStaff ? 600 : 500,
-            color: !isStaff ? 'var(--color-ink)' : 'var(--color-muted)',
-            backgroundColor: !isStaff ? 'var(--color-surface)' : 'transparent',
-            border: !isStaff ? '1px solid var(--color-border)' : '1px solid transparent',
-            borderRadius: 'var(--radius-sm)',
-            cursor: 'pointer',
-            boxShadow: !isStaff ? 'var(--shadow-card)' : 'none',
-            transition: 'all 0.15s ease-in-out',
-          }}
-        >
-          Gerente / Admin
-        </button>
-      </div>
-
-      {isStaff ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <Input
-            label="Staff ID"
-            type="text"
-            placeholder="Ej. M000001"
-            value={identifier}
-            onChange={(e) => {
-              setIdentifier(e.target.value);
-              if (error) setError(null);
+          <button
+            type="button"
+            onClick={() => {
+              setIsStaff(true);
+              setError(null);
             }}
-            required
-            leftIcon={<UserIcon size={18} />}
-          />
-          {identifier.includes('@') && (
-            <button
-              type="button"
-              onClick={() => setIsStaff(false)}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--color-primary)',
-                fontSize: '12px',
-                textAlign: 'left',
-                padding: '2px 4px',
-                cursor: 'pointer',
-                textDecoration: 'underline',
-              }}
-            >
-              💡 Parece un correo electrónico. Cambiar a Gerente / Admin
-            </button>
-          )}
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <Input
-            label="Correo Electrónico"
-            type="email"
-            placeholder="admin@fmat.com"
-            value={identifier}
-            onChange={(e) => {
-              setIdentifier(e.target.value);
-              if (error) setError(null);
+            style={{
+              flex: 1,
+              padding: '8px 12px',
+              fontSize: '13px',
+              fontWeight: isStaff ? 600 : 500,
+              color: isStaff ? 'var(--color-ink)' : 'var(--color-muted)',
+              backgroundColor: isStaff ? 'var(--color-surface)' : 'transparent',
+              border: isStaff ? '1px solid var(--color-border)' : '1px solid transparent',
+              borderRadius: 'var(--radius-sm)',
+              cursor: 'pointer',
+              boxShadow: isStaff ? 'var(--shadow-card)' : 'none',
+              transition: 'all 0.15s ease-in-out',
             }}
-            required
-            leftIcon={<MailIcon size={18} />}
-          />
-          {/^[A-Za-z]\d{5,7}$/.test(identifier.trim()) && (
-            <button
-              type="button"
-              onClick={() => setIsStaff(true)}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--color-primary)',
-                fontSize: '12px',
-                textAlign: 'left',
-                padding: '2px 4px',
-                cursor: 'pointer',
-                textDecoration: 'underline',
-              }}
-            >
-              💡 Parece un Staff ID ({identifier.trim().toUpperCase()}). Cambiar a modo Personal
-            </button>
-          )}
+          >
+            Personal (Staff ID)
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsStaff(false);
+              setError(null);
+            }}
+            style={{
+              flex: 1,
+              padding: '8px 12px',
+              fontSize: '13px',
+              fontWeight: !isStaff ? 600 : 500,
+              color: !isStaff ? 'var(--color-ink)' : 'var(--color-muted)',
+              backgroundColor: !isStaff ? 'var(--color-surface)' : 'transparent',
+              border: !isStaff ? '1px solid var(--color-border)' : '1px solid transparent',
+              borderRadius: 'var(--radius-sm)',
+              cursor: 'pointer',
+              boxShadow: !isStaff ? 'var(--shadow-card)' : 'none',
+              transition: 'all 0.15s ease-in-out',
+            }}
+          >
+            Gerente / Admin
+          </button>
         </div>
-      )}
 
-      <Input
-        label="Contraseña"
-        type="password"
-        placeholder="••••••••••••"
-        value={password}
-        onChange={(e) => {
-          setPassword(e.target.value);
-          if (error) setError(null);
-        }}
-        required
-        isPasswordToggleable
-        leftIcon={<LockIcon size={18} />}
-      />
+        {isStaff ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <Input
+              label="Staff ID"
+              type="text"
+              placeholder="Ej. M000001"
+              value={identifier}
+              onChange={(e) => {
+                setIdentifier(e.target.value);
+                if (error) setError(null);
+              }}
+              required
+              leftIcon={<UserIcon size={18} />}
+            />
+            {identifier.includes('@') && (
+              <button
+                type="button"
+                onClick={() => setIsStaff(false)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--color-primary)',
+                  fontSize: '12px',
+                  textAlign: 'left',
+                  padding: '2px 4px',
+                  cursor: 'pointer',
+                  textDecoration: 'underline',
+                }}
+              >
+                💡 Parece un correo electrónico. Cambiar a Gerente / Admin
+              </button>
+            )}
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <Input
+              label="Correo Electrónico"
+              type="email"
+              placeholder="admin@fmat.com"
+              value={identifier}
+              onChange={(e) => {
+                setIdentifier(e.target.value);
+                if (error) setError(null);
+              }}
+              required
+              leftIcon={<MailIcon size={18} />}
+            />
+            {/^[A-Za-z]\d{5,7}$/.test(identifier.trim()) && (
+              <button
+                type="button"
+                onClick={() => setIsStaff(true)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--color-primary)',
+                  fontSize: '12px',
+                  textAlign: 'left',
+                  padding: '2px 4px',
+                  cursor: 'pointer',
+                  textDecoration: 'underline',
+                }}
+              >
+                💡 Parece un Staff ID ({identifier.trim().toUpperCase()}). Cambiar a modo Personal
+              </button>
+            )}
+          </div>
+        )}
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '-8px' }}>
+        <Input
+          label="Contraseña"
+          type="password"
+          placeholder="••••••••••••"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (error) setError(null);
+          }}
+          required
+          isPasswordToggleable
+          leftIcon={<LockIcon size={18} />}
+        />
+
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '-8px' }}>
           <button
             type="button"
             onClick={() => {
@@ -274,61 +283,55 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           </button>
         </div>
 
-      {forgotSuccessMsg && (
-        <div
-          role="status"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '10px 12px',
-            backgroundColor: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            color: '#059669',
-            borderRadius: 'var(--radius-control)',
-            fontSize: '13px',
-            fontWeight: 600,
-          }}
-        >
-          <CheckIcon size={18} style={{ flexShrink: 0 }} />
-          <span>{forgotSuccessMsg}</span>
-        </div>
-      )}
+        {forgotSuccessMsg && (
+          <div
+            role="status"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 12px',
+              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+              border: '1px solid rgba(16, 185, 129, 0.3)',
+              color: '#059669',
+              borderRadius: 'var(--radius-control)',
+              fontSize: '13px',
+              fontWeight: 600,
+            }}
+          >
+            <CheckIcon size={18} style={{ flexShrink: 0 }} />
+            <span>{forgotSuccessMsg}</span>
+          </div>
+        )}
 
-      {error && (
-        <div
-          role="alert"
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '10px',
-            padding: '10px 12px',
-            backgroundColor: 'rgba(239, 68, 68, 0.1)',
-            border: '1px solid rgba(239, 68, 68, 0.25)',
-            color: 'var(--color-error)',
-            borderRadius: 'var(--radius-control)',
-            fontSize: '13px',
-            fontWeight: 500,
-            lineHeight: 1.4,
-          }}
-        >
-          <AlertCircleIcon size={18} style={{ flexShrink: 0 }} />
-          <span>{error}</span>
-        </div>
-      )}
+        {error && (
+          <div
+            role="alert"
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '10px',
+              padding: '10px 12px',
+              backgroundColor: 'rgba(239, 68, 68, 0.1)',
+              border: '1px solid rgba(239, 68, 68, 0.25)',
+              color: 'var(--color-error)',
+              borderRadius: 'var(--radius-control)',
+              fontSize: '13px',
+              fontWeight: 500,
+              lineHeight: 1.4,
+            }}
+          >
+            <AlertCircleIcon size={18} style={{ flexShrink: 0 }} />
+            <span>{error}</span>
+          </div>
+        )}
 
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        fullWidth
-        isLoading={isLoading}
-      >
-        {isStaff ? 'Iniciar Sesión' : 'Acceder al Panel Administrativo'}
-      </Button>
-    </form>
+        <Button type="submit" variant="primary" size="lg" fullWidth isLoading={isLoading}>
+          {isStaff ? 'Iniciar Sesión' : 'Acceder al Panel Administrativo'}
+        </Button>
+      </form>
 
-    {/* Modal de Solicitud de Restablecimiento de Contraseña para Staff */}
+      {/* Modal de Solicitud de Restablecimiento de Contraseña para Staff */}
       <Modal
         isOpen={isForgotModalOpen}
         onClose={() => setIsForgotModalOpen(false)}
@@ -349,7 +352,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({
               desde esta pantalla. Contacta al responsable técnico del sistema para recuperar el
               acceso a tu cuenta.
             </p>
-            <p style={{ fontSize: '12px', color: 'var(--color-muted)', lineHeight: 1.5, margin: 0 }}>
+            <p
+              style={{ fontSize: '12px', color: 'var(--color-muted)', lineHeight: 1.5, margin: 0 }}
+            >
               Si eres parte del personal operativo, usa la pestaña <strong>Personal</strong> para
               solicitar el restablecimiento con tu Staff ID.
             </p>
@@ -364,76 +369,81 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             </Button>
           </div>
         ) : (
-        <form onSubmit={handleRequestPasswordReset} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          {forgotSuccessMsg ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div
-                role="status"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '12px',
-                  backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
-                  borderRadius: 'var(--radius-control)',
-                  color: '#059669',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                }}
-              >
-                <CheckIcon size={18} />
-                <span>{forgotSuccessMsg}</span>
-              </div>
-              <Button
-                type="button"
-                variant="primary"
-                size="md"
-                fullWidth
-                onClick={() => setIsForgotModalOpen(false)}
-              >
-                Aceptar
-              </Button>
-            </div>
-          ) : (
-            <>
-              <Input
-                label="Staff ID / Matrícula"
-                placeholder="Ej. M000001"
-                value={forgotStaffId}
-                onChange={(e) => {
-                  setForgotStaffId(e.target.value);
-                  if (forgotError) setForgotError(null);
-                }}
-                required
-                leftIcon={<UserIcon size={18} />}
-              />
-              {forgotError && (
-                <div role="alert" style={{ fontSize: '12px', color: 'var(--color-error)' }}>
-                  {forgotError}
+          <form
+            onSubmit={handleRequestPasswordReset}
+            style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
+          >
+            {forgotSuccessMsg ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div
+                  role="status"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '12px',
+                    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                    border: '1px solid rgba(16, 185, 129, 0.3)',
+                    borderRadius: 'var(--radius-control)',
+                    color: '#059669',
+                    fontSize: '13px',
+                    fontWeight: 600,
+                  }}
+                >
+                  <CheckIcon size={18} />
+                  <span>{forgotSuccessMsg}</span>
                 </div>
-              )}
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '6px' }}>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="primary"
+                  size="md"
+                  fullWidth
                   onClick={() => setIsForgotModalOpen(false)}
                 >
-                  Cancelar
-                </Button>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="sm"
-                  isLoading={isSubmittingForgot}
-                >
-                  Solicitar restablecimiento
+                  Aceptar
                 </Button>
               </div>
-            </>
-          )}
-        </form>
+            ) : (
+              <>
+                <Input
+                  label="Staff ID / Matrícula"
+                  placeholder="Ej. M000001"
+                  value={forgotStaffId}
+                  onChange={(e) => {
+                    setForgotStaffId(e.target.value);
+                    if (forgotError) setForgotError(null);
+                  }}
+                  required
+                  leftIcon={<UserIcon size={18} />}
+                />
+                {forgotError && (
+                  <div role="alert" style={{ fontSize: '12px', color: 'var(--color-error)' }}>
+                    {forgotError}
+                  </div>
+                )}
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'flex-end',
+                    gap: '8px',
+                    marginTop: '6px',
+                  }}
+                >
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsForgotModalOpen(false)}
+                  >
+                    Cancelar
+                  </Button>
+                  <Button type="submit" variant="primary" size="sm" isLoading={isSubmittingForgot}>
+                    Solicitar restablecimiento
+                  </Button>
+                </div>
+              </>
+            )}
+          </form>
         )}
       </Modal>
     </>

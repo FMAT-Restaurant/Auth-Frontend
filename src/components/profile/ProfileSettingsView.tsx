@@ -166,9 +166,7 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
       setIsProfileSaved(true);
       setTimeout(() => setIsProfileSaved(false), 3500);
     } catch (err: unknown) {
-      setProfileErrorMsg(
-        getFriendlyErrorMessage(err, 'Error al guardar cambios personales'),
-      );
+      setProfileErrorMsg(getFriendlyErrorMessage(err, 'Error al guardar cambios personales'));
     } finally {
       setIsUpdatingProfile(false);
     }
@@ -191,15 +189,21 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
       setIsDeleteModalOpen(false);
       onLogout();
     } catch (err: unknown) {
-      setDeleteError(
-        getFriendlyErrorMessage(err, 'Error al procesar la eliminación de la cuenta'),
-      );
+      setDeleteError(getFriendlyErrorMessage(err, 'Error al procesar la eliminación de la cuenta'));
       setIsDeleting(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div
+      style={{
+        maxWidth: '900px',
+        margin: '0 auto',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '24px',
+      }}
+    >
       {/* Header */}
       <div>
         <h1
@@ -235,7 +239,8 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
           >
             <AlertCircleIcon size={18} color="var(--color-primary)" />
             <span>
-              <strong>Modo de solo lectura:</strong> Los datos del personal operativo solo pueden ser modificados por el Administrador del restaurante.
+              <strong>Modo de solo lectura:</strong> Los datos del personal operativo solo pueden
+              ser modificados por el Administrador del restaurante.
             </span>
           </div>
         )}
@@ -261,7 +266,10 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
           </div>
         )}
 
-        <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <form
+          onSubmit={handleSaveProfile}
+          style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
+        >
           <div className="fmat-grid-2">
             <Input
               label="Nombre"
@@ -299,7 +307,15 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
           </div>
 
           {isAdmin && (
-            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginTop: '8px', minHeight: '40px' }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'flex-end',
+                alignItems: 'center',
+                marginTop: '8px',
+                minHeight: '40px',
+              }}
+            >
               {isProfileSaved ? (
                 <span
                   style={{
@@ -360,7 +376,9 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
                   padding: '16px 20px',
                   borderRadius: 'var(--radius-card)',
                   border: `2px solid ${isSelected ? 'var(--color-primary)' : 'var(--color-border)'}`,
-                  backgroundColor: isSelected ? 'var(--color-primary-soft)' : 'var(--color-surface)',
+                  backgroundColor: isSelected
+                    ? 'var(--color-primary-soft)'
+                    : 'var(--color-surface)',
                   cursor: 'pointer',
                   textAlign: 'left',
                   transition: 'all 0.2s ease',
@@ -407,13 +425,30 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
           >
             <div className="fmat-danger-header">
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                <div
+                  style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}
+                >
                   <ShieldIcon size={20} color="var(--color-error)" />
-                  <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--color-error)', margin: 0 }}>
+                  <h2
+                    style={{
+                      fontSize: '18px',
+                      fontWeight: 700,
+                      color: 'var(--color-error)',
+                      margin: 0,
+                    }}
+                  >
                     Zona de Peligro
                   </h2>
                 </div>
-                <p style={{ fontSize: '13px', color: 'var(--color-text)', margin: 0, maxWidth: '560px', lineHeight: 1.5 }}>
+                <p
+                  style={{
+                    fontSize: '13px',
+                    color: 'var(--color-text)',
+                    margin: 0,
+                    maxWidth: '560px',
+                    lineHeight: 1.5,
+                  }}
+                >
                   Eliminar la cuenta revocará accesos y credenciales. Esta acción es irreversible.
                 </p>
               </div>
@@ -441,7 +476,15 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
             title="¿Eliminar cuenta de usuario definitivamente?"
             description="Esta acción es completamente irreversible y eliminará todos los registros asociados en la base de datos."
             footer={
-              <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', width: '100%', flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '12px',
+                  justifyContent: 'flex-end',
+                  width: '100%',
+                  flexWrap: 'wrap',
+                }}
+              >
                 <Button
                   type="button"
                   variant="secondary"
@@ -463,7 +506,9 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
               </div>
             }
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '8px 0' }}>
+            <div
+              style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '8px 0' }}
+            >
               <div
                 style={{
                   padding: '12px 14px',
@@ -475,8 +520,9 @@ export const ProfileSettingsView: React.FC<ProfileSettingsViewProps> = ({
                   lineHeight: 1.5,
                 }}
               >
-                <strong>Advertencia crítica:</strong> Se eliminarán todos los datos de la base de datos registrados a esta cuenta.
-                Para confirmar, escribe <strong>ELIMINAR</strong> en el siguiente campo:
+                <strong>Advertencia crítica:</strong> Se eliminarán todos los datos de la base de
+                datos registrados a esta cuenta. Para confirmar, escribe <strong>ELIMINAR</strong>{' '}
+                en el siguiente campo:
               </div>
 
               {deleteError && (

@@ -120,11 +120,27 @@ class RemoteErrorBoundary extends Component<RemoteErrorBoundaryProps, RemoteErro
           >
             <AlertCircleIcon size={32} />
           </div>
-          <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-ink)', marginBottom: '8px' }}>
+          <h2
+            style={{
+              fontSize: '22px',
+              fontWeight: 700,
+              color: 'var(--color-ink)',
+              marginBottom: '8px',
+            }}
+          >
             Falló la conexión con el servicio
           </h2>
-          <p style={{ fontSize: '14px', color: 'var(--color-muted)', maxWidth: '460px', marginBottom: '24px', lineHeight: 1.5 }}>
-            Ocurrió un problema al cargar el {this.props.title}. Por favor verifica que el servicio esté activo e inténtalo nuevamente.
+          <p
+            style={{
+              fontSize: '14px',
+              color: 'var(--color-muted)',
+              maxWidth: '460px',
+              marginBottom: '24px',
+              lineHeight: 1.5,
+            }}
+          >
+            Ocurrió un problema al cargar el {this.props.title}. Por favor verifica que el servicio
+            esté activo e inténtalo nuevamente.
           </p>
           <Button
             variant="primary"
@@ -166,9 +182,7 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
     caja: import.meta.env.VITE_REMOTE_CAJA_URL,
   };
 
-  const remoteEntryUrl =
-    remoteUrlEnvMap[moduleId] ||
-    `/remote/${moduleId}/assets/remoteEntry.js`;
+  const remoteEntryUrl = remoteUrlEnvMap[moduleId] || `/remote/${moduleId}/assets/remoteEntry.js`;
 
   const loadModule = useCallback(async () => {
     setStatus('loading');
@@ -185,7 +199,9 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
       // la pantalla "Falló la conexión"), así que se registra como advertencia y no
       // como error no controlado.
       const reason = err instanceof Error ? err.message : String(err);
-      console.warn(`[Microfrontends] ${info.remoteName} no disponible en ${remoteEntryUrl} (${reason})`);
+      console.warn(
+        `[Microfrontends] ${info.remoteName} no disponible en ${remoteEntryUrl} (${reason})`,
+      );
       setStatus('offline');
     }
   }, [remoteEntryUrl, info.loadComponent, info.remoteName]);
@@ -249,11 +265,27 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
         >
           <AlertCircleIcon size={32} />
         </div>
-        <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-ink)', marginBottom: '8px' }}>
+        <h2
+          style={{
+            fontSize: '22px',
+            fontWeight: 700,
+            color: 'var(--color-ink)',
+            marginBottom: '8px',
+          }}
+        >
           Falló la conexión
         </h2>
-        <p style={{ fontSize: '14px', color: 'var(--color-muted)', maxWidth: '460px', marginBottom: '24px', lineHeight: 1.5 }}>
-          No fue posible conectar con el <strong>{info.title}</strong>. El servidor remoto no responde o se encuentra fuera de línea.
+        <p
+          style={{
+            fontSize: '14px',
+            color: 'var(--color-muted)',
+            maxWidth: '460px',
+            marginBottom: '24px',
+            lineHeight: 1.5,
+          }}
+        >
+          No fue posible conectar con el <strong>{info.title}</strong>. El servidor remoto no
+          responde o se encuentra fuera de línea.
         </p>
         <Button variant="primary" size="md" onClick={() => void loadModule()}>
           <LoaderIcon size={16} />
@@ -288,7 +320,9 @@ export const ModulePlaceholderView: React.FC<ModulePlaceholderViewProps> = ({
             </div>
           }
         >
-          {RemoteComponent && <RemoteComponent token={token} currentUser={currentUser} theme={theme} />}
+          {RemoteComponent && (
+            <RemoteComponent token={token} currentUser={currentUser} theme={theme} />
+          )}
         </Suspense>
       </RemoteErrorBoundary>
     </div>

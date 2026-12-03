@@ -136,9 +136,7 @@ export const Modal: React.FC<ModalProps> = ({
         </div>
 
         {/* Content */}
-        <div style={{ padding: '0 24px 20px 24px', overflowY: 'auto' }}>
-          {children}
-        </div>
+        <div style={{ padding: '0 24px 20px 24px', overflowY: 'auto' }}>{children}</div>
 
         {/* Footer */}
         {footer && (

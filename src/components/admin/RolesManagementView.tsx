@@ -1,5 +1,14 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { Card, Button, Input, Modal, AlertCircleIcon, CheckIcon, TrashIcon, ShieldIcon } from '../ui';
+import {
+  Card,
+  Button,
+  Input,
+  Modal,
+  AlertCircleIcon,
+  CheckIcon,
+  TrashIcon,
+  ShieldIcon,
+} from '../ui';
 import { authApi } from '../../services/authApi';
 import type { RoleDefinition, ServicePermissionGroup } from '../../types/auth';
 import { PermissionsCatalogPicker } from './PermissionsCatalogPicker';
@@ -193,13 +202,22 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '16px',
+        }}
+      >
         <div>
           <h1 style={{ fontSize: '24px', fontWeight: 700, color: 'var(--color-ink)', margin: 0 }}>
             Roles y Permisos por Microservicio
           </h1>
           <p style={{ fontSize: '14px', color: 'var(--color-muted)', margin: '4px 0 0' }}>
-            Gestiona los roles del sistema y asigna permisos granulares sobre cada microservicio de FMAT Restaurant.
+            Gestiona los roles del sistema y asigna permisos granulares sobre cada microservicio de
+            FMAT Restaurant.
           </p>
         </div>
 
@@ -330,9 +348,7 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
                       ? 'rgba(234, 88, 12, 0.18)'
                       : 'var(--color-surface-elevated)',
                   color:
-                    selectedServiceFilter === 'all'
-                      ? 'var(--color-primary)'
-                      : 'var(--color-muted)',
+                    selectedServiceFilter === 'all' ? 'var(--color-primary)' : 'var(--color-muted)',
                 }}
               >
                 {roles.length}
@@ -356,7 +372,15 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
           </aside>
 
           {/* Columna derecha: Barra de búsqueda + Grid uniforme de Roles */}
-          <div style={{ flex: 1, minWidth: '280px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div
+            style={{
+              flex: 1,
+              minWidth: '280px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+            }}
+          >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <input
                 type="search"
@@ -382,7 +406,10 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
             </div>
 
             {filteredRoles.length === 0 ? (
-              <Card padding="lg" style={{ textAlign: 'center', color: 'var(--color-muted)', fontSize: '13px' }}>
+              <Card
+                padding="lg"
+                style={{ textAlign: 'center', color: 'var(--color-muted)', fontSize: '13px' }}
+              >
                 No se encontraron roles que coincidan con los filtros seleccionados.
               </Card>
             ) : (
@@ -422,10 +449,31 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
                       }}
                     >
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            justifyContent: 'space-between',
+                            gap: '12px',
+                          }}
+                        >
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-ink)', margin: 0 }}>
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                flexWrap: 'wrap',
+                              }}
+                            >
+                              <h3
+                                style={{
+                                  fontSize: '16px',
+                                  fontWeight: 700,
+                                  color: 'var(--color-ink)',
+                                  margin: 0,
+                                }}
+                              >
                                 {role.name}
                               </h3>
                               <span
@@ -437,7 +485,9 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
                                   backgroundColor: role.isSystemRole
                                     ? 'rgba(107, 114, 128, 0.15)'
                                     : 'rgba(234, 88, 12, 0.15)',
-                                  color: role.isSystemRole ? 'var(--color-muted)' : 'var(--color-primary)',
+                                  color: role.isSystemRole
+                                    ? 'var(--color-muted)'
+                                    : 'var(--color-primary)',
                                 }}
                               >
                                 {role.isSystemRole ? 'Sistema' : 'Personalizado'}
@@ -576,8 +626,17 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
           </div>
         }
       >
-        <form onSubmit={handleCreateRole} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+        <form
+          onSubmit={handleCreateRole}
+          style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '12px',
+            }}
+          >
             <Input
               label="Nombre del Rol"
               placeholder="Ej. Barista de Turno"
@@ -596,7 +655,16 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
 
           {/* Catálogo de permisos por microservicio con sidebar */}
           <div role="group" aria-labelledby="role-permissions-heading">
-            <span id="role-permissions-heading" style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-ink)', display: 'block', marginBottom: '8px' }}>
+            <span
+              id="role-permissions-heading"
+              style={{
+                fontSize: '14px',
+                fontWeight: 600,
+                color: 'var(--color-ink)',
+                display: 'block',
+                marginBottom: '8px',
+              }}
+            >
               Permisos por Microservicio (selecciona los accesos autorizados) *
             </span>
 
@@ -619,12 +687,7 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
         maxWidth="440px"
         footer={
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', width: '100%' }}>
-            <Button
-              type="button"
-              variant="outline"
-              size="md"
-              onClick={() => setRoleToDelete(null)}
-            >
+            <Button type="button" variant="outline" size="md" onClick={() => setRoleToDelete(null)}>
               Cancelar
             </Button>
             <Button
@@ -643,8 +706,10 @@ export const RolesManagementView: React.FC<RolesManagementViewProps> = ({
         <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0, lineHeight: 1.5 }}>
           ¿Estás seguro de que deseas eliminar el rol{' '}
           <strong style={{ color: 'var(--color-ink)' }}>{roleToDelete?.name}</strong>?
-          <br /><br />
-          Los colaboradores que tengan asignado este rol deberán contar con otro rol operativo para continuar accediendo al sistema.
+          <br />
+          <br />
+          Los colaboradores que tengan asignado este rol deberán contar con otro rol operativo para
+          continuar accediendo al sistema.
         </p>
       </Modal>
     </div>

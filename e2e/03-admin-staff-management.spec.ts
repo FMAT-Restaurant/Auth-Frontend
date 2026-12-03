@@ -62,7 +62,12 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
             code: 'MESERO',
             name: 'Mesero',
             description: 'Gestión y toma de órdenes de comensales',
-            permissions: ['orders:orders:view', 'orders:orders:create', 'menu:catalog:read', 'sala:tables:view'],
+            permissions: [
+              'orders:orders:view',
+              'orders:orders:create',
+              'menu:catalog:read',
+              'sala:tables:view',
+            ],
           },
           {
             code: 'HOST',
@@ -74,7 +79,11 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
             code: 'CHEF_MASTER',
             name: 'Chef Ejecutivo',
             description: 'Control de comandas de cocina y KDS',
-            permissions: ['kitchen:kds:view', 'kitchen:order:start_preparation', 'kitchen:order:mark_ready'],
+            permissions: [
+              'kitchen:kds:view',
+              'kitchen:order:start_preparation',
+              'kitchen:order:mark_ready',
+            ],
           },
         ]),
       });
@@ -108,7 +117,9 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
     await injectAdminSession(page);
   });
 
-  test('Renderizado de vista de Personal Operativo, colaboradores y etiquetas', async ({ page }) => {
+  test('Renderizado de vista de Personal Operativo, colaboradores y etiquetas', async ({
+    page,
+  }) => {
     const monitor = setupConsoleMonitor(page);
     await page.goto('/');
 
@@ -131,7 +142,7 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
     await expect(page.getByRole('button', { name: /\+ Dar de alta empleado/i })).toBeVisible();
 
     // Comprobar errores de consola
-    const uncaught = monitor.errors.filter(e => e.type === 'uncaught-exception');
+    const uncaught = monitor.errors.filter((e) => e.type === 'uncaught-exception');
     expect(uncaught).toHaveLength(0);
   });
 
@@ -181,7 +192,7 @@ test.describe('03 - Auditoría UI: Módulo de Gestión de Personal y Roles', () 
     // Cancelar modal
     await page.getByRole('button', { name: /Cancelar/i }).click();
 
-    const uncaught = monitor.errors.filter(e => e.type === 'uncaught-exception');
+    const uncaught = monitor.errors.filter((e) => e.type === 'uncaught-exception');
     expect(uncaught).toHaveLength(0);
   });
 

@@ -110,7 +110,9 @@ describe('Correcciones de la auditoría QA', () => {
           return Promise.resolve(new Response('', { status: 401 }));
         }
         if (url.endsWith('/auth/setup-status')) {
-          return Promise.resolve(new Response(JSON.stringify({ configured: true }), { status: 200 }));
+          return Promise.resolve(
+            new Response(JSON.stringify({ configured: true }), { status: 200 }),
+          );
         }
         if (url.endsWith('/auth/login')) {
           return Promise.resolve(
@@ -193,7 +195,12 @@ describe('Correcciones de la auditoría QA', () => {
   describe('UX-A11Y-004: nombre accesible del botón de perfil', () => {
     it('anuncia la acción y el nombre del usuario', () => {
       render(
-        <Sidebar currentUser={adminUser} activeModule="inicio" onSelectModule={vi.fn()} onLogout={vi.fn()} />,
+        <Sidebar
+          currentUser={adminUser}
+          activeModule="inicio"
+          onSelectModule={vi.fn()}
+          onLogout={vi.fn()}
+        />,
       );
       expect(
         screen.getByRole('button', { name: 'Ver perfil y configuración de Héctor Pizza' }),

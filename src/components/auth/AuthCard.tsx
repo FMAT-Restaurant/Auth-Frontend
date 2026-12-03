@@ -10,10 +10,7 @@ interface AuthCardProps {
   onRequirePasswordChange: (tempUser: User, token?: string, currentPassword?: string) => void;
 }
 
-export const AuthCard: React.FC<AuthCardProps> = ({
-  onLoginSuccess,
-  onRequirePasswordChange,
-}) => {
+export const AuthCard: React.FC<AuthCardProps> = ({ onLoginSuccess, onRequirePasswordChange }) => {
   const [activeTab, setActiveTab] = useState<'login' | 'setup'>('login');
   const [isAdminConfigured, setIsAdminConfigured] = useState<boolean | null>(null);
   const [isLoadingStatus, setIsLoadingStatus] = useState<boolean>(true);
@@ -104,7 +101,9 @@ export const AuthCard: React.FC<AuthCardProps> = ({
                 borderBottom: '1px solid var(--color-border)',
               }}
             >
-              <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-ink)', margin: 0 }}>
+              <h2
+                style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-ink)', margin: 0 }}
+              >
                 Configuración Inicial de Administrador
               </h2>
               <button

@@ -55,7 +55,7 @@ test.describe('02 - Auditoría UI: Layout y Navegación Autenticada', () => {
     await expect(page.getByRole('button', { name: /Caja/i })).toBeVisible();
 
     // Verificar ausencia de excepciones críticas
-    const uncaught = monitor.errors.filter(e => e.type === 'uncaught-exception');
+    const uncaught = monitor.errors.filter((e) => e.type === 'uncaught-exception');
     expect(uncaught).toHaveLength(0);
   });
 
@@ -101,7 +101,7 @@ test.describe('02 - Auditoría UI: Layout y Navegación Autenticada', () => {
     await expect(page.getByText(/Perfil y Configuración/i)).toBeVisible();
 
     // Verificar advertencias de React o errores en consola
-    const reactKeyWarnings = monitor.warnings.filter(w => w.text.includes('unique "key" prop'));
+    const reactKeyWarnings = monitor.warnings.filter((w) => w.text.includes('unique "key" prop'));
     expect(reactKeyWarnings).toHaveLength(0);
   });
 

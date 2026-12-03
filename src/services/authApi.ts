@@ -315,7 +315,9 @@ export const authApi = {
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(formatErrorMessage(data, 'Error al solicitar restablecimiento de contraseña'));
+      throw new Error(
+        formatErrorMessage(data, 'Error al solicitar restablecimiento de contraseña'),
+      );
     }
 
     return data;
@@ -346,7 +348,10 @@ export const authApi = {
     const isAdmin = Boolean(
       data.user.userType === 'ADMIN' ||
       roleCodes.includes('ADMINISTRADOR') ||
-      (data.user.email && (!data.user.staffId || data.user.staffId === 'ADMIN' || data.user.staffId.startsWith('ADM')))
+      (data.user.email &&
+        (!data.user.staffId ||
+          data.user.staffId === 'ADMIN' ||
+          data.user.staffId.startsWith('ADM'))),
     );
     const isStaff = !isAdmin;
     const permissions =
@@ -391,7 +396,8 @@ export const authApi = {
       throw new Error(formatErrorMessage(data, 'Error al configurar administrador'));
     }
 
-    const fullName = `${params.firstName || ''} ${params.lastName || ''}`.trim() || 'Administrador Principal';
+    const fullName =
+      `${params.firstName || ''} ${params.lastName || ''}`.trim() || 'Administrador Principal';
 
     const user: User = {
       id: data.user.id,
@@ -440,7 +446,9 @@ export const authApi = {
     return restoreInFlight;
   },
 
-  async refreshSession(refreshToken?: string): Promise<{ accessToken: string; refreshToken?: string }> {
+  async refreshSession(
+    refreshToken?: string,
+  ): Promise<{ accessToken: string; refreshToken?: string }> {
     const res = await withRefreshLock(() =>
       fetch(`${API_BASE}/auth/refresh`, {
         method: 'POST',
@@ -500,13 +508,19 @@ export const authApi = {
     const isAdmin = Boolean(
       data.userType === 'ADMIN' ||
       roleCodes.includes('ADMINISTRADOR') ||
-      (data.email && (!data.staffProfile?.staffId || data.staffProfile?.staffId === 'ADMIN' || data.staffProfile?.staffId.startsWith('ADM')))
+      (data.email &&
+        (!data.staffProfile?.staffId ||
+          data.staffProfile?.staffId === 'ADMIN' ||
+          data.staffProfile?.staffId.startsWith('ADM'))),
     );
     const isStaff = !isAdmin;
     const staffId = data.staffProfile?.staffId || data.staffId || (isAdmin ? 'ADMIN' : 'E000000');
     const firstName = data.firstName || data.staffProfile?.firstName || '';
     const lastName = data.lastName || data.staffProfile?.lastName || '';
-    const fullName = `${firstName} ${lastName}`.trim() || data.email || (isAdmin ? 'Administrador' : 'Colaborador');
+    const fullName =
+      `${firstName} ${lastName}`.trim() ||
+      data.email ||
+      (isAdmin ? 'Administrador' : 'Colaborador');
 
     return {
       id: data.id,
@@ -530,7 +544,10 @@ export const authApi = {
   async updateProfile(
     payload: { firstName: string; lastName: string },
     token?: string,
-  ): Promise<{ message: string; user: { id: string; firstName: string; lastName: string; displayName: string } }> {
+  ): Promise<{
+    message: string;
+    user: { id: string; firstName: string; lastName: string; displayName: string };
+  }> {
     const res = await authenticatedFetch(
       '/auth/profile',
       {

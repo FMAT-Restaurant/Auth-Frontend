@@ -15,7 +15,9 @@ import type { NavModuleId } from './components/layout/Sidebar';
 import type { User, AuthSession } from './types/auth';
 
 export const App: React.FC = () => {
-  const [currentSession, setCurrentSession] = useState<AuthSession | null>(() => authStorage.getSession());
+  const [currentSession, setCurrentSession] = useState<AuthSession | null>(() =>
+    authStorage.getSession(),
+  );
   const [currentTheme, setCurrentTheme] = useState<'light' | 'dark'>(() => {
     return (localStorage.getItem('fmat_theme') as 'light' | 'dark') || 'light';
   });
@@ -112,7 +114,8 @@ export const App: React.FC = () => {
         ...tempUser,
         mustChangePassword: false,
       };
-      const resolvedToken = newToken || tempToken || currentSession?.accessToken || 'mock_jwt_activated_token';
+      const resolvedToken =
+        newToken || tempToken || currentSession?.accessToken || 'mock_jwt_activated_token';
       // El refresh token vive en cookie HttpOnly; localStorage solo conserva accessToken y user.
       const newSession: AuthSession = {
         accessToken: resolvedToken,
@@ -310,7 +313,13 @@ export const App: React.FC = () => {
         description="Por seguridad, tu sesión se cerró. Los cambios que no hayas guardado no se enviaron. Inicia sesión de nuevo para continuar."
         maxWidth="420px"
       >
-        <Button type="button" variant="primary" size="md" fullWidth onClick={handleSessionExpiredConfirm}>
+        <Button
+          type="button"
+          variant="primary"
+          size="md"
+          fullWidth
+          onClick={handleSessionExpiredConfirm}
+        >
           Iniciar sesión de nuevo
         </Button>
       </Modal>

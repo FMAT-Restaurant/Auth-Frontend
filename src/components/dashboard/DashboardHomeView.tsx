@@ -1,6 +1,13 @@
 import React from 'react';
 import { Card, Button } from '../ui';
-import { PackageIcon, UtensilsIcon, ReceiptIcon, MenuBookIcon, ArmchairIcon, CreditCardIcon } from '../ui/Icons';
+import {
+  PackageIcon,
+  UtensilsIcon,
+  ReceiptIcon,
+  MenuBookIcon,
+  ArmchairIcon,
+  CreditCardIcon,
+} from '../ui/Icons';
 import type { User } from '../../types/auth';
 import type { NavModuleId } from '../layout/Sidebar';
 
@@ -9,7 +16,10 @@ interface DashboardHomeViewProps {
   onNavigate: (moduleId: NavModuleId) => void;
 }
 
-export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUser, onNavigate }) => {
+export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({
+  currentUser,
+  onNavigate,
+}) => {
   // Accesos rápidos derivados naturalmente de los módulos que tiene asignados
   const hasInventory = currentUser.permissions.some((p) => p.startsWith('inventory:') || p === '*');
   const hasOrders = currentUser.permissions.some((p) => p.startsWith('orders:') || p === '*');
@@ -17,9 +27,14 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
   const hasMenu = currentUser.permissions.some((p) => p.startsWith('menu:') || p === '*');
   const hasSala = currentUser.permissions.some((p) => p.startsWith('sala:') || p === '*');
   const hasBilling = currentUser.permissions.some((p) => p.startsWith('billing:') || p === '*');
-  const availableModules = [hasInventory, hasOrders, hasKitchen, hasMenu, hasSala, hasBilling].filter(
-    Boolean,
-  ).length;
+  const availableModules = [
+    hasInventory,
+    hasOrders,
+    hasKitchen,
+    hasMenu,
+    hasSala,
+    hasBilling,
+  ].filter(Boolean).length;
   const today = new Date().toLocaleDateString('es-MX', {
     weekday: 'long',
     day: 'numeric',
@@ -48,15 +63,43 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
 
       {/* Módulos disponibles para el usuario */}
       <div style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '18px', marginBottom: '16px', color: 'var(--color-ink)', fontWeight: 700 }}>
+        <h2
+          style={{
+            fontSize: '18px',
+            marginBottom: '16px',
+            color: 'var(--color-ink)',
+            fontWeight: 700,
+          }}
+        >
           Módulos de trabajo
         </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '16px',
+          }}
+        >
           {hasInventory && (
-            <Card padding="md" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <Card
+              padding="md"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    marginBottom: '8px',
+                  }}
+                >
                   <div
                     style={{
                       width: '36px',
@@ -72,12 +115,20 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
                   >
                     <PackageIcon size={20} />
                   </div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-ink)', margin: 0 }}>
+                  <h3
+                    style={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      color: 'var(--color-ink)',
+                      margin: 0,
+                    }}
+                  >
                     Inventario y Almacén
                   </h3>
                 </div>
                 <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Gestión de existencias, control de ingredientes y actualización de estados de disponibilidad.
+                  Gestión de existencias, control de ingredientes y actualización de estados de
+                  disponibilidad.
                 </p>
               </div>
               <Button variant="secondary" size="sm" onClick={() => onNavigate('inventario')}>
@@ -87,9 +138,24 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
           )}
 
           {hasOrders && (
-            <Card padding="md" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <Card
+              padding="md"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    marginBottom: '8px',
+                  }}
+                >
                   <div
                     style={{
                       width: '36px',
@@ -105,12 +171,20 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
                   >
                     <ReceiptIcon size={20} />
                   </div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-ink)', margin: 0 }}>
+                  <h3
+                    style={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      color: 'var(--color-ink)',
+                      margin: 0,
+                    }}
+                  >
                     Órdenes y Pedidos (POS)
                   </h3>
                 </div>
                 <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Apertura y captura de comandas, gestión de pedidos por mesa o para llevar y solicitud de cuenta.
+                  Apertura y captura de comandas, gestión de pedidos por mesa o para llevar y
+                  solicitud de cuenta.
                 </p>
               </div>
               <Button variant="secondary" size="sm" onClick={() => onNavigate('ordenes')}>
@@ -120,9 +194,24 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
           )}
 
           {hasKitchen && (
-            <Card padding="md" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <Card
+              padding="md"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    marginBottom: '8px',
+                  }}
+                >
                   <div
                     style={{
                       width: '36px',
@@ -138,12 +227,20 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
                   >
                     <UtensilsIcon size={20} />
                   </div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-ink)', margin: 0 }}>
+                  <h3
+                    style={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      color: 'var(--color-ink)',
+                      margin: 0,
+                    }}
+                  >
                     Cocina y Pantalla KDS
                   </h3>
                 </div>
                 <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Cola de preparación en tiempo real, inicio de cocción de platillos y despacho de comandas.
+                  Cola de preparación en tiempo real, inicio de cocción de platillos y despacho de
+                  comandas.
                 </p>
               </div>
               <Button variant="secondary" size="sm" onClick={() => onNavigate('cocina')}>
@@ -153,9 +250,24 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
           )}
 
           {hasMenu && (
-            <Card padding="md" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <Card
+              padding="md"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    marginBottom: '8px',
+                  }}
+                >
                   <div
                     style={{
                       width: '36px',
@@ -171,7 +283,14 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
                   >
                     <MenuBookIcon size={20} />
                   </div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-ink)', margin: 0 }}>
+                  <h3
+                    style={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      color: 'var(--color-ink)',
+                      margin: 0,
+                    }}
+                  >
                     Menú y Catálogo
                   </h3>
                 </div>
@@ -186,9 +305,24 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
           )}
 
           {hasSala && (
-            <Card padding="md" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <Card
+              padding="md"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    marginBottom: '8px',
+                  }}
+                >
                   <div
                     style={{
                       width: '36px',
@@ -204,7 +338,14 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
                   >
                     <ArmchairIcon size={20} />
                   </div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-ink)', margin: 0 }}>
+                  <h3
+                    style={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      color: 'var(--color-ink)',
+                      margin: 0,
+                    }}
+                  >
                     Sala y Mesas
                   </h3>
                 </div>
@@ -219,9 +360,24 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
           )}
 
           {hasBilling && (
-            <Card padding="md" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <Card
+              padding="md"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    marginBottom: '8px',
+                  }}
+                >
                   <div
                     style={{
                       width: '36px',
@@ -237,7 +393,14 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({ currentUse
                   >
                     <CreditCardIcon size={20} />
                   </div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-ink)', margin: 0 }}>
+                  <h3
+                    style={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      color: 'var(--color-ink)',
+                      margin: 0,
+                    }}
+                  >
                     Caja y Cuentas
                   </h3>
                 </div>

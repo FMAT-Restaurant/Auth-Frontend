@@ -90,7 +90,9 @@ describe('authStorage', () => {
 
     authStorage.saveSession(mockSession);
     const expired = vi.fn();
-    const failing = vi.fn(() => { throw new Error('x'); });
+    const failing = vi.fn(() => {
+      throw new Error('x');
+    });
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const offExpired = authStorage.onSessionExpired(expired);
     const offFailing = authStorage.onSessionExpired(failing);
@@ -158,7 +160,10 @@ describe('sanitizeSession (Sonar S8475: no persistir contenido arbitrario)', () 
     ['nulo', null],
     ['no objeto', 'texto'],
     ['sin token', { user: validUser }],
-    ['token con saltos de línea', { accessToken: 'a' + String.fromCharCode(10) + 'b', user: validUser }],
+    [
+      'token con saltos de línea',
+      { accessToken: 'a' + String.fromCharCode(10) + 'b', user: validUser },
+    ],
     ['token enorme', { accessToken: 'x'.repeat(9000), user: validUser }],
     ['sin usuario', { accessToken: 't' }],
     ['userType desconocido', { accessToken: 't', user: { ...validUser, userType: 'ROOT' } }],
@@ -187,7 +192,6 @@ describe('sanitizeSession (Sonar S8475: no persistir contenido arbitrario)', () 
       user: { id: 'u2', userType: 'ADMIN', displayName: '', permissions: ['*'] },
     });
   });
-
 
   it('saveSession no guarda ni notifica una sesión inválida', () => {
     const listener = vi.fn();
