@@ -116,7 +116,8 @@ export const App: React.FC = () => {
       };
       const resolvedToken =
         newToken || tempToken || currentSession?.accessToken || 'mock_jwt_activated_token';
-      // El refresh token vive en cookie HttpOnly; localStorage solo conserva accessToken y user.
+      // El refresh token vive en cookie HttpOnly; accessToken y user solo se guardan
+      // en memoria (authStorage), nunca en localStorage (OBS-M-04).
       const newSession: AuthSession = {
         accessToken: resolvedToken,
         user: activeUser,
