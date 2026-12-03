@@ -16,25 +16,130 @@ interface DashboardHomeViewProps {
   onNavigate: (moduleId: NavModuleId) => void;
 }
 
+interface ModuleCardData {
+  moduleId: NavModuleId;
+  permissionPrefix: string;
+  title: string;
+  description: string;
+  Icon: React.FC<{ size?: number }>;
+}
+
+/** Tarjetas de acceso rápido, en el orden en que se muestran. */
+const MODULE_CARDS: ModuleCardData[] = [
+  {
+    moduleId: 'inventario',
+    permissionPrefix: 'inventory',
+    title: 'Inventario y Almacén',
+    description:
+      'Gestión de existencias, control de ingredientes y actualización de estados de disponibilidad.',
+    Icon: PackageIcon,
+  },
+  {
+    moduleId: 'ordenes',
+    permissionPrefix: 'orders',
+    title: 'Órdenes y Pedidos (POS)',
+    description:
+      'Apertura y captura de comandas, gestión de pedidos por mesa o para llevar y solicitud de cuenta.',
+    Icon: ReceiptIcon,
+  },
+  {
+    moduleId: 'cocina',
+    permissionPrefix: 'kitchen',
+    title: 'Cocina y Pantalla KDS',
+    description:
+      'Cola de preparación en tiempo real, inicio de cocción de platillos y despacho de comandas.',
+    Icon: UtensilsIcon,
+  },
+  {
+    moduleId: 'menu',
+    permissionPrefix: 'menu',
+    title: 'Menú y Catálogo',
+    description:
+      'Consulta de catálogo gastronómico, categorías, recetas y disponibilidad comercial.',
+    Icon: MenuBookIcon,
+  },
+  {
+    moduleId: 'sala',
+    permissionPrefix: 'sala',
+    title: 'Sala y Mesas',
+    description:
+      'Mapa de distribución del restaurante, asignación de comensales y control de mesas.',
+    Icon: ArmchairIcon,
+  },
+  {
+    moduleId: 'caja',
+    permissionPrefix: 'billing',
+    title: 'Caja y Cuentas',
+    description: 'Emisión de pre-cuentas de mesa, cobro y registro de formas de pago.',
+    Icon: CreditCardIcon,
+  },
+];
+
+const ModuleCard: React.FC<{
+  card: ModuleCardData;
+  onNavigate: (moduleId: NavModuleId) => void;
+}> = ({ card, onNavigate }) => (
+  <Card
+    padding="md"
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      gap: '16px',
+    }}
+  >
+    <div>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          marginBottom: '8px',
+        }}
+      >
+        <div
+          style={{
+            width: '36px',
+            height: '36px',
+            borderRadius: 'var(--radius-control)',
+            backgroundColor: 'var(--color-primary-soft)',
+            color: 'var(--color-primary)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
+        >
+          <card.Icon size={20} />
+        </div>
+        <h3
+          style={{
+            fontSize: '16px',
+            fontWeight: 600,
+            color: 'var(--color-ink)',
+            margin: 0,
+          }}
+        >
+          {card.title}
+        </h3>
+      </div>
+      <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>{card.description}</p>
+    </div>
+    <Button variant="secondary" size="sm" onClick={() => onNavigate(card.moduleId)}>
+      Abrir módulo →
+    </Button>
+  </Card>
+);
+
 export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({
   currentUser,
   onNavigate,
 }) => {
   // Accesos rápidos derivados naturalmente de los módulos que tiene asignados
-  const hasInventory = currentUser.permissions.some((p) => p.startsWith('inventory:') || p === '*');
-  const hasOrders = currentUser.permissions.some((p) => p.startsWith('orders:') || p === '*');
-  const hasKitchen = currentUser.permissions.some((p) => p.startsWith('kitchen:') || p === '*');
-  const hasMenu = currentUser.permissions.some((p) => p.startsWith('menu:') || p === '*');
-  const hasSala = currentUser.permissions.some((p) => p.startsWith('sala:') || p === '*');
-  const hasBilling = currentUser.permissions.some((p) => p.startsWith('billing:') || p === '*');
-  const availableModules = [
-    hasInventory,
-    hasOrders,
-    hasKitchen,
-    hasMenu,
-    hasSala,
-    hasBilling,
-  ].filter(Boolean).length;
+  const availableCards = MODULE_CARDS.filter((card) =>
+    currentUser.permissions.some((p) => p === '*' || p.startsWith(`${card.permissionPrefix}:`)),
+  );
+  const availableModules = availableCards.length;
   const today = new Date().toLocaleDateString('es-MX', {
     weekday: 'long',
     day: 'numeric',
@@ -81,338 +186,9 @@ export const DashboardHomeView: React.FC<DashboardHomeViewProps> = ({
             gap: '16px',
           }}
         >
-          {hasInventory && (
-            <Card
-              padding="md"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '16px',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    marginBottom: '8px',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: 'var(--radius-control)',
-                      backgroundColor: 'var(--color-primary-soft)',
-                      color: 'var(--color-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <PackageIcon size={20} />
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: 'var(--color-ink)',
-                      margin: 0,
-                    }}
-                  >
-                    Inventario y Almacén
-                  </h3>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Gestión de existencias, control de ingredientes y actualización de estados de
-                  disponibilidad.
-                </p>
-              </div>
-              <Button variant="secondary" size="sm" onClick={() => onNavigate('inventario')}>
-                Abrir módulo →
-              </Button>
-            </Card>
-          )}
-
-          {hasOrders && (
-            <Card
-              padding="md"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '16px',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    marginBottom: '8px',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: 'var(--radius-control)',
-                      backgroundColor: 'var(--color-primary-soft)',
-                      color: 'var(--color-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <ReceiptIcon size={20} />
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: 'var(--color-ink)',
-                      margin: 0,
-                    }}
-                  >
-                    Órdenes y Pedidos (POS)
-                  </h3>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Apertura y captura de comandas, gestión de pedidos por mesa o para llevar y
-                  solicitud de cuenta.
-                </p>
-              </div>
-              <Button variant="secondary" size="sm" onClick={() => onNavigate('ordenes')}>
-                Abrir módulo →
-              </Button>
-            </Card>
-          )}
-
-          {hasKitchen && (
-            <Card
-              padding="md"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '16px',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    marginBottom: '8px',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: 'var(--radius-control)',
-                      backgroundColor: 'var(--color-primary-soft)',
-                      color: 'var(--color-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <UtensilsIcon size={20} />
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: 'var(--color-ink)',
-                      margin: 0,
-                    }}
-                  >
-                    Cocina y Pantalla KDS
-                  </h3>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Cola de preparación en tiempo real, inicio de cocción de platillos y despacho de
-                  comandas.
-                </p>
-              </div>
-              <Button variant="secondary" size="sm" onClick={() => onNavigate('cocina')}>
-                Abrir módulo →
-              </Button>
-            </Card>
-          )}
-
-          {hasMenu && (
-            <Card
-              padding="md"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '16px',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    marginBottom: '8px',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: 'var(--radius-control)',
-                      backgroundColor: 'var(--color-primary-soft)',
-                      color: 'var(--color-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <MenuBookIcon size={20} />
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: 'var(--color-ink)',
-                      margin: 0,
-                    }}
-                  >
-                    Menú y Catálogo
-                  </h3>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Consulta de catálogo gastronómico, categorías, recetas y disponibilidad comercial.
-                </p>
-              </div>
-              <Button variant="secondary" size="sm" onClick={() => onNavigate('menu')}>
-                Abrir módulo →
-              </Button>
-            </Card>
-          )}
-
-          {hasSala && (
-            <Card
-              padding="md"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '16px',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    marginBottom: '8px',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: 'var(--radius-control)',
-                      backgroundColor: 'var(--color-primary-soft)',
-                      color: 'var(--color-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <ArmchairIcon size={20} />
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: 'var(--color-ink)',
-                      margin: 0,
-                    }}
-                  >
-                    Sala y Mesas
-                  </h3>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Mapa de distribución del restaurante, asignación de comensales y control de mesas.
-                </p>
-              </div>
-              <Button variant="secondary" size="sm" onClick={() => onNavigate('sala')}>
-                Abrir módulo →
-              </Button>
-            </Card>
-          )}
-
-          {hasBilling && (
-            <Card
-              padding="md"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '16px',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    marginBottom: '8px',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: 'var(--radius-control)',
-                      backgroundColor: 'var(--color-primary-soft)',
-                      color: 'var(--color-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <CreditCardIcon size={20} />
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: 'var(--color-ink)',
-                      margin: 0,
-                    }}
-                  >
-                    Caja y Cuentas
-                  </h3>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: 0 }}>
-                  Emisión de pre-cuentas de mesa, cobro y registro de formas de pago.
-                </p>
-              </div>
-              <Button variant="secondary" size="sm" onClick={() => onNavigate('caja')}>
-                Abrir módulo →
-              </Button>
-            </Card>
-          )}
+          {availableCards.map((card) => (
+            <ModuleCard key={card.moduleId} card={card} onNavigate={onNavigate} />
+          ))}
         </div>
       </div>
     </div>
